@@ -1,4 +1,5 @@
 ---
+title: Δημοσιεύσεις
 layout: home
 ---
 

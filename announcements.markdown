@@ -1,4 +1,5 @@
 ---
+title: Ανακοινώσεις
 layout: home
 ---
 

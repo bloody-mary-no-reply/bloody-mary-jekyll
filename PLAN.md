@@ -31,7 +31,7 @@ Before changing any markup, add checks that define "nothing broke":
 - [x] Snapshot of every published path (`test/fixtures/baseline_paths.txt`, 192 entries) asserted to still exist. **The snapshot never shrinks:** a page that is removed gets a `redirect_from` (`jekyll-redirect-from`) so its old URL keeps working
 - [x] GitHub Action (`.github/workflows/test.yml`) runs `bin/test` on push and pull request
 
-Status: all tests pass (Phase 0 and Phase 1: 14 tests).
+Status: see `bin/test`. Tests are grouped by phase: `site_test.rb` (Phase 0), `fixes_test.rb` (Phase 1), `metadata_test.rb` (Phase 2).
 
 ## Phase 1 — Fix what is broken (do now, independent of the redesign)
 
@@ -51,11 +51,13 @@ Status: all tests pass (Phase 0 and Phase 1: 14 tests).
 
 ## Phase 2 — Metadata and SEO
 
-- [ ] `_config.yml`: real `title`, `description`, `url: https://haematologist.gr`, `lang: el`, author; drop the Jekyll placeholder comments and `twitter_username: jekyllrb` and the like
-- [ ] Replace the hard-coded `<title>` and Porto meta tags with `{% seo %}` (`jekyll-seo-tag`, already available on GitHub Pages) for per-page titles, descriptions and Open Graph
-- [ ] `<html lang="el">`
-- [ ] Add `{% feed_meta %}` so the RSS feed is discoverable
-- [ ] Move the Google verification meta into config
+- [x] `_config.yml`: real `title`, `description`, `url: https://haematologist.gr`, `lang: el`, author; drop the Jekyll placeholder comments and `twitter_username: jekyllrb` and the like
+- [x] Replace the hard-coded `<title>` and Porto meta tags with `{% seo %}` (`jekyll-seo-tag`, already available on GitHub Pages) for per-page titles, descriptions and Open Graph
+- [x] `<html lang="el">`
+- [x] Add `{% feed_meta %}` so the RSS feed is discoverable
+- [x] Move the Google verification meta into config
+- [x] Sitemap and Open Graph URLs are absolute (the live sitemap had relative URLs, which search engines may ignore); `bin/test` builds with `JEKYLL_ENV=production` like GitHub Pages
+- [ ] Duplicate articles: 14 titles are used twice in `_posts` (some identical, some a later rewrite). Decide which copy to keep, delete the other and add `redirect_from` for its URL
 
 ## Phase 3 — New design (option B)
 

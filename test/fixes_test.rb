@@ -19,7 +19,7 @@ class FixesTest < Minitest::Test
   def test_about_redirects_to_cv
     about = site_file("about/index.html")
 
-    assert_match %r{<meta http-equiv="refresh" content="0; url=/cv(\.html|/)?">}, about
+    assert_match %r{<meta http-equiv="refresh" content="0; url=(https://haematologist\.gr)?/cv(\.html|/)?">}, about
   end
 
   def test_no_page_loads_addthis

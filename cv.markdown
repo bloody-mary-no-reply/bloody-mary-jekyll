@@ -1,4 +1,5 @@
 ---
+title: Βιογραφικό
 layout: home
 redirect_from:
   - /about/

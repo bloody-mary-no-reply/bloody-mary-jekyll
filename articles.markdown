@@ -1,4 +1,5 @@
 ---
+title: Άρθρα
 layout: home
 ---
 
