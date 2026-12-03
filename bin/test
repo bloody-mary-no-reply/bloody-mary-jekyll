@@ -5,4 +5,4 @@ source "$(dirname "$0")/ruby-env.sh"
 
 rm -rf _site
 bundle exec jekyll build --quiet
-exec bundle exec ruby -Itest test/site_test.rb "$@"
+exec bundle exec ruby -Itest -e 'Dir["test/*_test.rb"].each { |file| require File.expand_path(file) }' -- "$@"

@@ -10,14 +10,14 @@ layout: home
   <div id="revolutionSlider" class="slider rev_slider" data-plugin-revolution-slider data-plugin-options='{"delay": 9000, "gridwidth": 800, "gridheight": 700}'>
     <ul>
       <li data-transition="fade">
-        <img src="{{ "/assets/img/images.jpg" | relative_url }}" data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" class="rev-slidebg"/>
+        <img src="{{ "/assets/img/images.jpg" | relative_url }}" data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" class="rev-slidebg" alt=""/>
 
         <div class="tp-caption"
              data-x="center" data-hoffset="-250"
              data-y="center" data-voffset="-95"
              data-start="1000"
              style="z-index: 5"
-             data-transform_in="x:[-300%];opacity:0;s:500;"><img src="{{ "/assets/img/slides/slide-title-border.png" | relative_url }}"/></div>
+             data-transform_in="x:[-300%];opacity:0;s:500;"><img src="{{ "/assets/img/slides/slide-title-border.png" | relative_url }}" alt=""/></div>
 
         <div class="tp-caption top-label"
              data-x="center" data-hoffset="0"
@@ -32,7 +32,7 @@ layout: home
              data-y="center" data-voffset="-95"
              data-start="1000"
              style="z-index: 5"
-             data-transform_in="x:[300%];opacity:0;s:500;"><img src="{{ "/assets/img/slides/slide-title-border.png" | relative_url }}"/></div>
+             data-transform_in="x:[300%];opacity:0;s:500;"><img src="{{ "/assets/img/slides/slide-title-border.png" | relative_url }}" alt=""/></div>
 
         <div class="tp-caption main-label"
              data-x="center" data-hoffset="0"
@@ -69,35 +69,14 @@ layout: home
       </li>
 
       <li data-transition="fade">
-        <!--<img src="video/landing.jpg"-->
-             <!--alt=""-->
-             <!--data-bgposition="center center"-->
-             <!--data-bgfit="cover"-->
-             <!--data-bgrepeat="no-repeat"-->
-             <!--class="rev-slidebg">-->
-
-        <img src="{{ "/assets/img/IMG_1906.JPG" | relative_url }}" data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" class="rev-slidebg"/>
-        <div class="rs-background-video-layer"
-             data-forcerewind="on"
-             data-volume="mute"
-             data-videowidth="100%"
-             data-videoheight="100%"
-             data-videomp4="{{ site.baseurl }}/assets/video/landing.mp4"
-             data-videopreload="preload"
-             data-videoloop="none"
-             data-forceCover="1"
-             data-aspectratio="16:9"
-             data-autoplay="true"
-             data-autoplayonlyfirsttime="false"
-             data-nextslideatend="true"
-        ></div>
+        <img src="{{ "/assets/img/IMG_1906.JPG" | relative_url }}" data-bgposition="center center" data-bgfit="cover" data-bgrepeat="no-repeat" class="rev-slidebg" alt=""/>
 
         <div class="tp-caption"
              data-x="center" data-hoffset="-110"
              data-y="center" data-voffset="-95"
              data-start="1000"
              style="z-index: 5"
-             data-transform_in="x:[-300%];opacity:0;s:500;"><img src="{{ "/assets/img/slides/slide-title-border.png" | relative_url }}"/></div>
+             data-transform_in="x:[-300%];opacity:0;s:500;"><img src="{{ "/assets/img/slides/slide-title-border.png" | relative_url }}" alt=""/></div>
 
         <div class="tp-caption top-label"
              data-x="center" data-hoffset="0"
@@ -112,7 +91,7 @@ layout: home
              data-y="center" data-voffset="-95"
              data-start="1000"
              style="z-index: 5"
-             data-transform_in="x:[300%];opacity:0;s:500;"><img src="{{ "/assets/img/slides/slide-title-border.png" | relative_url }}"/></div>
+             data-transform_in="x:[300%];opacity:0;s:500;"><img src="{{ "/assets/img/slides/slide-title-border.png" | relative_url }}" alt=""/></div>
 
         <div class="tp-caption main-label"
              data-x="center" data-hoffset="0"
@@ -166,7 +145,7 @@ layout: home
       θρομβοφιλίας - αιμορραγικής διάθεσης) και η αιματολογία της κύησης.
     </p>
 
-    <img src="{{ "/assets/img/md81.JPG" | relative_url }}" width="300" height="211" class="pull-left img-responsive" hspace="20"/>
+    <img src="{{ "/assets/img/md81.JPG" | relative_url }}" width="300" height="211" class="pull-left img-responsive" hspace="20" alt=""/>
 
     <p>
       Διαθέτω πλούσιο <a href="{{ site.baseurl }}/publications">ερευνητικό έργο</a>, δημοσιευμένο τόσο σε ξένα όσο και ελληνικά

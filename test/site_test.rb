@@ -1,12 +1,12 @@
-require "minitest/autorun"
+require_relative "test_helper"
 require "html-proofer"
 require "rexml/document"
 require "uri"
 
-# Safety net for the redesign. Runs against an already built _site (bin/test builds it first).
+# Phase 0: safety net for the redesign.
 class SiteTest < Minitest::Test
-  ROOT = File.expand_path("..", __dir__)
-  SITE = File.join(ROOT, "_site")
+  include SiteHelper
+
   BASELINE = File.join(__dir__, "fixtures", "baseline_paths.txt")
 
   def test_baseline_covers_every_article_and_publication
@@ -21,7 +21,7 @@ class SiteTest < Minitest::Test
   end
 
   def test_every_post_is_published
-    published = Dir.glob("**/*.html", base: SITE).count { |path| article?(path) }
+    published = html_pages.keys.count { |path| article?(path) }
 
     assert_equal post_sources.size, published
   end
@@ -36,14 +36,14 @@ class SiteTest < Minitest::Test
 
   def test_feed_and_sitemap_are_valid_xml
     %w[feed.xml sitemap.xml].each do |file|
-      document = REXML::Document.new(File.read(File.join(SITE, file)))
+      document = REXML::Document.new(site_file(file))
 
       refute_nil document.root, "#{file} has no root element"
     end
   end
 
   def test_sitemap_lists_every_post
-    sitemap = File.read(File.join(SITE, "sitemap.xml"))
+    sitemap = site_file("sitemap.xml")
     locations = sitemap.scan(%r{<loc>(.*?)</loc>}).flatten.map { |url| URI.decode_www_form_component(url) }
 
     assert_equal post_sources.size, locations.count { |url| article?(url) }

@@ -31,23 +31,23 @@ Before changing any markup, add checks that define "nothing broke":
 - [x] Snapshot of every published path (`test/fixtures/baseline_paths.txt`, 192 entries) asserted to still exist. **The snapshot never shrinks:** a page that is removed gets a `redirect_from` (`jekyll-redirect-from`) so its old URL keeps working
 - [x] GitHub Action (`.github/workflows/test.yml`) runs `bin/test` on push and pull request
 
-Status: 5 of 7 tests pass. `internal_links_resolve` and `internal_images_resolve` fail on real defects listed in Phase 1; Phase 1 is done when they pass.
+Status: all tests pass (Phase 0 and Phase 1: 14 tests).
 
 ## Phase 1 — Fix what is broken (do now, independent of the redesign)
 
-- [ ] Unify the contact email across footer and contact page
-- [ ] Header: fix malformed `href=""?` links and invalid `<!- … !>` comments; point "Βιογραφικό" and "Επικοινωνία" at `/cv` and `/contact`
-- [ ] Logo link: `index.html` → `{{ "/" | relative_url }}` (currently breaks from sub-pages); same in the footer
-- [ ] Remove AddThis (service shut down in 2023); replace with plain share links if wanted
-- [ ] `post.html`: remove the stray `%}` on November and December dates
-- [ ] Footer and sidebar: fix `<a/>` typos; browsers read them as empty links (the bulk of ~7,200 "`a` tag is missing a reference" failures)
-- [ ] Remove the second homepage slide's video reference (`assets/video/` is empty)
-- [ ] Delete the leftover Minima demo `about.markdown` and redirect `/about/` to `/cv` (enable `jekyll-redirect-from` in `_config.yml`)
-- [ ] Delete the vendor demo pages that get published (`assets/vendor/owl.carousel/index.html`, `assets/vendor/simple-line-icons/*.html`); they hold the remaining `http://` and `CONTRIBUTING.md` link failures
-- [ ] 404 page: fix the "σελία" typo
-- [ ] Add `alt` text to every image (8 images, ~500 occurrences)
-- [ ] Twitter link: `http://` → `https://` (or remove if unused)
-- [ ] Viewport: remove `maximum-scale=1.0, user-scalable=no` (blocks zoom, an accessibility failure)
+- [x] Unify the contact email across footer and contact page (`theokanel@gmail.com`)
+- [x] Header: fix malformed `href=""?` links and invalid `<!- … !>` comments; point "Βιογραφικό" and "Επικοινωνία" at `/cv` and `/contact`
+- [x] Logo link: `index.html` → `{{ "/" | relative_url }}` (currently breaks from sub-pages); same in the footer
+- [x] Remove AddThis (service shut down in 2023); no share buttons
+- [x] `post.html`: remove the stray `%}` on November and December dates
+- [x] Footer and sidebar: fix `<a/>` typos; browsers read them as empty links (the bulk of ~7,200 "`a` tag is missing a reference" failures)
+- [x] Remove the second homepage slide's video reference (`assets/video/` is empty)
+- [x] Delete the leftover Minima demo `about.markdown` and redirect `/about/` to `/cv` (enable `jekyll-redirect-from` in `_config.yml`)
+- [x] Stop publishing the vendor README and licence files as pages (excluded `assets/vendor/**/*.md`); they held the remaining `http://` and `CONTRIBUTING.md` link failures
+- [x] 404 page: fix the "σελία" typo
+- [x] Add `alt` text to every image (8 images, ~500 occurrences)
+- [x] Twitter link: `http://` → `https://` (or remove if unused)
+- [x] Viewport: remove `maximum-scale=1.0, user-scalable=no` (blocks zoom, an accessibility failure)
 
 ## Phase 2 — Metadata and SEO
 

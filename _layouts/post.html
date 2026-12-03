@@ -26,8 +26,8 @@ layout: home
             {% when '8' %}<span class="month">Αυγ</span>
             {% when '9' %}<span class="month">Σεπ</span>
             {% when '10' %}<span class="month">Οκτ</span>
-            {% when '11' %}%}<span class="month">Νοε</span>
-            {% when '12' %}%}<span class="month">Δεκ</span>
+            {% when '11' %}<span class="month">Νοε</span>
+            {% when '12' %}<span class="month">Δεκ</span>
             {% endcase %}
           </div>
           <div class="post-content">
@@ -37,24 +37,11 @@ layout: home
               <span><i class="fa fa-tag"></i> {{ current_category }}</span>
             </div>
             {{ content }}
-            <div class="post-block post-share">
-              <h3 class="heading-primary"><i class="fa fa-share"></i>Μοιράσου αυτό το άρθρο</h3>
-
-              <!-- AddThis Button BEGIN -->
-              <div class="addthis_toolbox addthis_default_style ">
-                <a class="addthis_button_facebook_like" fb:like:layout="button_count"></a>
-                <a class="addthis_button_tweet"></a>
-                <a class="addthis_button_pinterest_pinit"></a>
-                <a class="addthis_counter addthis_pill_style"></a>
-              </div>
-              <script type="text/javascript" src="//s7.addthis.com/js/300/addthis_widget.js#pubid=xa-50faf75173aadc53"></script>
-              <!-- AddThis Button END -->
-            </div>
             <div class="post-block post-author clearfix">
               <h3 class="heading-primary"><i class="fa fa-user"></i>Συγγραφέας</h3>
               <div class="img-thumbnail">
                 <a href="{{site.baseurl}}/cv">
-                  <img src="{{ "assets/img/cv.jpg" | relative_url }}"/>
+                  <img src="{{ "/assets/img/cv.jpg" | relative_url }}" alt="{{ page.author }}"/>
                 </a>
               </div>
               <p><strong class="name">{{ page.author }}</strong></p>
@@ -85,7 +72,7 @@ layout: home
                 {% for post in site.posts limit:4 %}
                   <li>
                     <div class="post-info">
-                      <a href="{{ site.baseurl }}{{ post.url }}"> {{ post.title }}<a/>
+                      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
                       <div class="post-meta">
                         {{ post.date | date: "%d-%m-%Y" }}
                         <!--Jan 10, 2016-->

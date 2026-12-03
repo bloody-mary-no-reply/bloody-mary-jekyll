@@ -1,5 +1,7 @@
 ---
 layout: home
+redirect_from:
+  - /about/
 ---
 
 {% include page-header.html title="ΒΙΟΓΡΑΦΙΚΟ" %}
@@ -10,12 +12,12 @@ layout: home
       <div class="owl-carousel owl-theme" data-plugin-options='{"items": 1, "margin": 10}'>
         <div>
 			<span class="img-thumbnail">
-              <img src="{{ "assets/img/cv.jpg" | relative_url }}" class="img-responsive" />
+              <img src="{{ "/assets/img/cv.jpg" | relative_url }}" class="img-responsive" alt="Θεώνη Κανελλοπούλου" />
 			</span>
         </div>
         <div>
 			<span class="img-thumbnail">
-              <img src="{{ "assets/img/cv.jpg" | relative_url }}" class="img-responsive" />
+              <img src="{{ "/assets/img/cv.jpg" | relative_url }}" class="img-responsive" alt="Θεώνη Κανελλοπούλου" />
 			</span>
         </div>
       </div>

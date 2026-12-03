@@ -6,8 +6,8 @@
       <div class="header-row">
         <div class="header-column">
           <div class="header-logo">
-              <a href="index.html"> <!- fix this later !>
-              <img src="{{ "/assets/img/logo2.jpg" | relative_url }}", alt: 'Haematology' width="111" height="54" data-sticky-width="82" data-sticky-height="40" data-sticky-to="33" >
+              <a href="{{ "/" | relative_url }}">
+              <img src="{{ "/assets/img/logo2.jpg" | relative_url }}" alt="Θεώνη Κανελλοπούλου - Αιματολόγος" width="111" height="54" data-sticky-width="82" data-sticky-height="40" data-sticky-to="33" >
 
             </a>
           </div>
@@ -19,17 +19,10 @@
             <nav class="header-nav-top">
               <ul class="nav nav-pills">
                 <li class="hidden-xs">
-                  <a href=""?
-                    <i class="fa fa-angle-right"></i>
-                     Βιογραφικό
-                  </a>
-                      <!- safe, static_cv_path > 
+                  <a href="{{ "/cv" | relative_url }}"><i class="fa fa-angle-right"></i> Βιογραφικό</a>
                 </li>
                 <li class="hidden-xs">
-                  <a href=""?
-                      <i class="fa fa-angle-right"></i>Επικοινωνία
-                      <! , new_contact_path >
-                  </a>
+                  <a href="{{ "/contact" | relative_url }}"><i class="fa fa-angle-right"></i> Επικοινωνία</a>
                 </li>
               </ul>
             </nav>
@@ -48,7 +41,7 @@
                   <ul class="nav nav-pills" id="mainNav">
                       {% for item in site.data.menu %}
                           <li class="{% if item.link == page.url %} {{ item.active}} {% else %} {{ item.inactive }} {% endif %}"> 
-                              <a {% if item.items %} class="dropdown-toggle" {% endif %} href="{{ site.baseurl }}{{ item.link}}">{{ item.title }}</a>
+                              <a {% if item.items %} class="dropdown-toggle" {% endif %} href="{% if item.link %}{{ item.link | relative_url }}{% else %}#{% endif %}">{{ item.title }}</a>
                                {% if item.items %}
                                    <ul class="dropdown-menu">
                                       {% for dropdown_item in item.items %}

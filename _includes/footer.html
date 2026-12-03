@@ -8,7 +8,7 @@
         <div class="newsletter">
           <h4>Πρόσφατα άρθρα</h4>
           {% for post in site.posts limit:4 %}
-            <p><a href="{{ site.baseurl }}{{ post.url }}"> {{ post.title }}<a/></p>
+            <p><a href="{{ post.url | relative_url }}">{{ post.title }}</a></p>
           {% endfor %}
         </div>
       </div>
@@ -16,8 +16,7 @@
         <div class="contact-details">
           <h4>Επικοινωνία</h4>
           <ul class="contact">
-              <p><i class="fa fa-envelope"></i> <strong>Email:</strong> <a href="mailto:kanellopoulou@haematologist.gr">kanellopoulou@haematologist.gr</a>
-            </p></li>
+              <li><i class="fa fa-envelope"></i> <strong>Email:</strong> <a href="mailto:theokanel@gmail.com">theokanel@gmail.com</a></li>
           </ul>
         </div>
       </div>
@@ -33,7 +32,7 @@
     <div class="container">
       <div class="row">
         <div class="col-md-1">
-          <a href="index.html" class="logo">
+          <a href="{{ "/" | relative_url }}" class="logo">
           </a>
         </div>
         <div class="col-md-7">
