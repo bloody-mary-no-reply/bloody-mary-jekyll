@@ -56,3 +56,12 @@ plugins:
 #   - vendor/cache/
 #   - vendor/gems/
 #   - vendor/ruby/
+
+exclude:
+  - bin/
+  - test/
+  - PLAN.md
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/

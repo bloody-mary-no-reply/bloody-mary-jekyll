@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Run the site locally at http://127.0.0.1:4000 (extra args go to `jekyll serve`, e.g. --livereload)
+set -euo pipefail
+source "$(dirname "$0")/ruby-env.sh"
+
+exec bundle exec jekyll serve "$@"
