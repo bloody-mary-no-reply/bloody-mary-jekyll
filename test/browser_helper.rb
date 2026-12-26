@@ -31,6 +31,11 @@ module BrowserHelper
     page
   end
 
+  # Chrome clicks at a position on screen, so the node has to be in view first.
+  def scroll_to(node)
+    node.tap { node.evaluate("this.scrollIntoView({ block: 'center' })") }
+  end
+
   def visible?(node)
     node.evaluate("this.checkVisibility({ visibilityProperty: true })")
   end

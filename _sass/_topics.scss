@@ -1,0 +1,53 @@
+// The haematology topics: native <details>, no script needed.
+
+.topics {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding-block: 1rem;
+
+  details {
+    border-top: 1px solid var(--line);
+
+    &:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    p {
+      margin: 0 0 1.5rem;
+    }
+  }
+
+  summary {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    padding-block: 0.5rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      color: var(--accent);
+    }
+
+    &::after {
+      flex: none;
+      width: 0.5rem;
+      height: 0.5rem;
+      margin-right: 0.25rem;
+      border: solid var(--accent);
+      border-width: 0 2px 2px 0;
+      content: "";
+      transform: translateY(-25%) rotate(45deg);
+    }
+  }
+
+  [open] > summary::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+}

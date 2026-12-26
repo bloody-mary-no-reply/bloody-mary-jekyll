@@ -206,15 +206,6 @@ Acceptance criteria:
 
 ## Ready [ready]
 
-### T-018 Convert the haematology FAQ to native disclosure
-Tags: #page #phase-3
-
-Depends on T-010.
-
-Acceptance criteria:
-- [ ] Questions use `<details>`/`<summary>`
-- [ ] jQuery toggle plugin no longer used
-
 ### T-020 Redesign the contact page
 Tags: #page #phase-3
 
@@ -408,3 +399,16 @@ Acceptance criteria:
 
 Notes:
 The four pages became `.html` files (same addresses). Lists come from `_includes/reference-section.html`; the year is read from the year or issue field. Nine Greek announcements have no year and sit under "Χωρίς έτος" until the owner supplies them in `_data/greek_announcements.yml`.
+
+### T-018 Convert the haematology FAQ to native disclosure
+Tags: #page #phase-3
+
+Depends on T-010.
+
+Acceptance criteria:
+- [x] Questions use `<details>`/`<summary>`
+- [x] jQuery toggle plugin no longer used
+- [x] Text unchanged, apart from six spelling corrections approved by the owner
+
+Notes:
+The page became `haematology.html` (same address), styled in `_sass/_topics.scss`. The tests compare it with `test/fixtures/haematology_topics.yml`, so update both when the text changes. The introduction still ends in "..." and could use a full sentence.
