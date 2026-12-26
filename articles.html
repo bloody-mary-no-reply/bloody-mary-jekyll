@@ -4,6 +4,13 @@ layout: default
 ---
 {% assign articles_menu = site.data.menu | where: "link", "/articles" | first %}
 <h1>Άρθρα</h1>
+<div class="search" role="search" data-index="{{ "/search.json" | relative_url }}">
+  <label for="article-search">Αναζήτηση άρθρων</label>
+  <input id="article-search" type="search" autocomplete="off">
+  <p class="meta" role="status"></p>
+  <ul class="article-list"></ul>
+</div>
+<script src="{{ "/assets/js/search.js" | relative_url }}" defer></script>
 <div class="category-grid">
   {% for item in articles_menu.items %}
     {% assign category_posts = site.categories[item.title] %}

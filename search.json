@@ -1,0 +1,12 @@
+---
+layout: null
+---
+[
+{%- for post in site.posts %}
+  {%- capture date %}{% include greek-date.html date=post.date %}{% endcapture %}
+  {%- assign text = post.content | markdownify | strip_html -%}
+  {%- comment -%} The page inserts plain text, so HTML entities become characters again. {%- endcomment -%}
+  {%- assign text = text | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&nbsp;", " " | replace: "&amp;", "&" | normalize_whitespace %}
+  {"title": {{ post.title | normalize_whitespace | jsonify }}, "url": {{ post.url | relative_url | jsonify }}, "categories": {{ post.categories | jsonify }}, "date": {{ date | strip_html | normalize_whitespace | jsonify }}, "excerpt": {{ text | truncatewords: 30, "…" | jsonify }}, "text": {{ text | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]

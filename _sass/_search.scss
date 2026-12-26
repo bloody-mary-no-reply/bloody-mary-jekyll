@@ -1,0 +1,29 @@
+// The search box on the articles page. It needs JavaScript, so it only shows when there is some.
+
+.search {
+  display: none;
+  max-width: 38rem;
+  margin-bottom: 2.5rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--text-muted);
+    border-radius: 0.25rem;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+  }
+}
+
+.js .search {
+  display: block;
+}
