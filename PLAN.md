@@ -8,7 +8,7 @@ Run locally with `bin/serve` → http://127.0.0.1:4000
 
 - [x] Which approach (see [Approach](#approach))? Decided: **B** (T-004).
 - [ ] Correct contact email: `kanellopoulou@haematologist.gr` (footer) or `theokanel@gmail.com` (contact page)?
-- [ ] Is "Επιμελήτρια, Ωνάσειο Καρδιοχειρουργικό Κέντρο" still current?
+- [x] Is "Επιμελήτρια, Ωνάσειο Καρδιοχειρουργικό Κέντρο" still current? No: it is now "Επιμελήτρια Α', Ωνάσειο Νοσοκομείο" (T-005, T-036).
 - [ ] Which social links are still in use (Facebook, Twitter/X, LinkedIn)?
 - [x] Keep the red branding and current logo, or start afresh? Decided: keep the red, slightly deeper, and the current logo until a new one is designed (T-007, T-035).
 - [ ] Is there a recent professional photo to use?

@@ -4,14 +4,6 @@ Goals, approach options and constraints live in [PLAN.md](../PLAN.md). Every car
 
 ## Backlog [width 2]
 
-### T-005 Confirm the current job title
-Tags: #decision #content
-
-Is "Επιμελήτρια, Ωνάσειο Καρδιοχειρουργικό Κέντρο" still current?
-
-Acceptance criteria:
-- [ ] Title confirmed, or the correct one supplied
-
 ### T-006 Confirm which social links are in use
 Tags: #decision #content
 
@@ -30,7 +22,7 @@ Acceptance criteria:
 - [ ] Photo supplied, or agreed to go without
 
 Notes:
-Decided on 2026-12-26: keep the red, slightly deeper, and the current logo for now (new logo: T-035). The photo is still open; only T-015 needs it.
+Decided on 2026-12-26: keep the red, slightly deeper, and the current logo for now (new logo: T-035). Photo proposed: the portrait on https://www.onasseio.gr/el/iatroi/theoni-kanellopoulou (364 × 400 px), subject to permission and ideally a larger original. Only T-015 needs it.
 
 ### T-008 Decide on the homepage counters
 Tags: #decision #content
@@ -49,15 +41,6 @@ Acceptance criteria:
 - [ ] Copy to keep chosen for each of the 14 titles
 - [ ] Other copies deleted, with `redirect_from` for their URLs
 - [ ] No article title is used twice
-
-### T-013 Define the colour palette
-Tags: #design #accessibility #phase-3
-
-Refined red accent on a calm neutral palette. Depends on T-007 and T-010.
-
-Acceptance criteria:
-- [ ] Palette applied across the stylesheet
-- [ ] Text and controls meet WCAG AA contrast
 
 ### T-014 Add dark mode
 Tags: #design #optional #phase-3
@@ -87,16 +70,6 @@ Excerpts are already split on `<!--break-->`. Depends on T-010.
 Acceptance criteria:
 - [ ] Cards or list grouped by category
 - [ ] Each entry shows its date and excerpt
-
-### T-017 Redesign the article page
-Tags: #page #phase-3
-
-Depends on T-010 and T-012.
-
-Acceptance criteria:
-- [ ] Clean reading layout with date, category and reading time
-- [ ] Related articles from the same category
-- [ ] Author box
 
 ### T-018 Convert the haematology FAQ to native disclosure
 Tags: #page #phase-3
@@ -247,7 +220,26 @@ Acceptance criteria:
 - [ ] Logo is an SVG, sharp at any size and legible on phones
 - [ ] Favicon matches the new logo
 
+### T-036 Update the job title across the site
+Tags: #content
+
+The site gives an old grade and hospital name. The current title is Επιμελήτρια Α', Ωνάσειο Νοσοκομείο, since 2023 (T-005). It goes live with the redesign, not before. It appears in `cv.markdown`, `index.markdown` and `_layouts/post.html`.
+
+Acceptance criteria:
+- [ ] Current title used on the homepage, CV and article author box
+- [ ] CV keeps the earlier post (Επιμελήτρια Β', 2016 to 2022) as history
+
 ## Ready [ready]
+
+### T-017 Redesign the article page
+Tags: #page #phase-3
+
+Depends on T-010 and T-012.
+
+Acceptance criteria:
+- [ ] Clean reading layout with date, category and reading time
+- [ ] Related articles from the same category
+- [ ] Author box
 
 ## In Progress [doing] (WIP 1)
 
@@ -370,3 +362,26 @@ Acceptance criteria:
 
 Notes:
 `_sass/_typography.scss` and `assets/fonts/` (56 KB, regular to bold, with licence). Running text uses the `.prose` class, about 67 characters per line; the article page picks it up in T-017.
+
+### T-013 Define the colour palette
+Tags: #design #accessibility #phase-3
+
+Clear red (`#b91c1c`, chosen on 2026-12-26) as the accent on a calm neutral palette. Depends on T-007 and T-010.
+
+Acceptance criteria:
+- [x] Palette applied across the stylesheet
+- [x] Text and controls meet WCAG AA contrast
+
+Notes:
+All colours are named in `_sass/_colours.scss`. Adds the `.button` and `.meta` styles for later pages.
+
+### T-005 Confirm the current job title
+Tags: #decision #content
+
+Is "Επιμελήτρια, Ωνάσειο Καρδιοχειρουργικό Κέντρο" still current?
+
+Acceptance criteria:
+- [x] Title confirmed, or the correct one supplied
+
+Notes:
+Confirmed on 2026-12-26: Επιμελήτρια Α', Ωνάσειο Νοσοκομείο (since 2023). T-036 applies it.

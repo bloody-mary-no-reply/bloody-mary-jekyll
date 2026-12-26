@@ -35,11 +35,13 @@ $desktop: 60rem;
     text-decoration: none;
 
     &:hover {
+      color: var(--accent);
       text-decoration: underline;
     }
   }
 
   [aria-current] {
+    color: var(--accent);
     font-weight: 700;
   }
 
@@ -138,8 +140,8 @@ $desktop: 60rem;
       right: 0;
       z-index: 1;
       padding: 0.5rem 1rem;
-      border: 1px solid #ddd;
-      background: #fff;
+      border: 1px solid var(--line);
+      background: var(--surface);
       white-space: nowrap;
     }
   }
