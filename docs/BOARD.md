@@ -60,14 +60,6 @@ Acceptance criteria:
 
 ## Ready [ready]
 
-### T-026 Review the publication PDFs
-Tags: #assets #phase-4
-
-50 MB of PDFs in `assets/publications`. Keep them, but check that all are linked.
-
-Acceptance criteria:
-- [ ] Every PDF is linked, or listed for a decision
-
 ## In Progress [doing] (WIP 1)
 
 ## Review [review]
@@ -480,3 +472,14 @@ Acceptance criteria:
 
 Notes:
 `search.json` holds the text of every article (85 KB compressed) and is downloaded only when someone types. `assets/js/search.js` filters it; titles with all the words come first. Full text was chosen over opening words because it finds far more (11 articles instead of 1 for "κύηση ηπαρίνη"). The download grows with each article: a test fails above 120 KB.
+
+### T-026 Review the publication PDFs
+Tags: #assets #phase-4
+
+50 MB of PDFs in `assets/publications`. Keep them, but check that all are linked.
+
+Acceptance criteria:
+- [x] Every PDF is linked, or listed for a decision
+
+Notes:
+Checked on 2026-12-26: 48 of the 50 PDFs are linked and no link is broken. Kept, by the owner's decision: `Curr_Opin_Rheumatol (1).pdf` and `announcements/eposter_-_ID72 (1).pdf` are exact, unlinked copies. Each linked PDF was compared with its entry: one is wrong. "Presence of spur cells..." opens `Curr_Opin_Rheumatol.pdf`, which belongs to "Myelodysplasia and autoimmunity" (T-039).
