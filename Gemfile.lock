@@ -26,6 +26,11 @@ GEM
       ffi (>= 1.15.0)
       logger
     eventmachine (1.2.7)
+    ferrum (0.22.0)
+      addressable (~> 2.5)
+      base64 (~> 0.2)
+      concurrent-ruby (~> 1.1)
+      websocket-driver (~> 0.7)
     ffi (1.17.4)
     ffi (1.17.4-aarch64-linux-gnu)
     ffi (1.17.4-aarch64-linux-musl)
@@ -195,6 +200,10 @@ GEM
       ethon (>= 0.19.2, < 0.20.0)
     unicode-display_width (2.6.0)
     webrick (1.9.2)
+    websocket-driver (0.9.2)
+      base64
+      websocket-extensions (>= 0.2.0)
+    websocket-extensions (0.3.0)
     yell (2.2.2)
     zeitwerk (2.8.3)
 
@@ -222,6 +231,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  ferrum (~> 0.17)
   html-proofer (~> 5.0)
   jekyll (~> 4.4)
   jekyll-feed
@@ -245,6 +255,7 @@ CHECKSUMS
   em-websocket (0.5.3) sha256=f56a92bde4e6cb879256d58ee31f124181f68f8887bd14d53d5d9a292758c6a8
   ethon (0.19.2) sha256=805717b6d0e6221e8a1d654270e839709846219df2e326d59642f595ae6de7b2
   eventmachine (1.2.7) sha256=994016e42aa041477ba9cff45cbe50de2047f25dd418eba003e84f0d16560972
+  ferrum (0.22.0) sha256=d7fe234ba6cc677e2b94c012ae98918e9233666e93ab2979ca6f983e00d9b92d
   ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
   ffi (1.17.4-aarch64-linux-gnu) sha256=b208f06f91ffd8f5e1193da3cae3d2ccfc27fc36fba577baf698d26d91c080df
   ffi (1.17.4-aarch64-linux-musl) sha256=9286b7a615f2676245283aef0a0a3b475ae3aae2bb5448baace630bb77b91f39
@@ -330,6 +341,8 @@ CHECKSUMS
   typhoeus (1.8.0) sha256=c196d607908bc3350a191af673c24cf3ce6052c5ab0f6d485e55b3b36a28b421
   unicode-display_width (2.6.0) sha256=12279874bba6d5e4d2728cef814b19197dbb10d7a7837a869bab65da943b7f5a
   webrick (1.9.2) sha256=beb4a15fc474defed24a3bda4ffd88a490d517c9e4e6118c3edce59e45864131
+  websocket-driver (0.9.2) sha256=e209b7fc987347ece48aec8ef724f6281ae8d3c540bf018f2cfb84923339f576
+  websocket-extensions (0.3.0) sha256=1492aabd79218294b564e67e9ee6a90abdac1a2981d35a49848bbc39754f0752
   yell (2.2.2) sha256=1d166f3cc3b6dc49a59778ea7156ed6d8de794c15106d48ffd6cbb061b9b26bc
   zeitwerk (2.8.3) sha256=2c85125a8467ce069e20123d1e709a08955c9d29c118c25b46b7b7fafdbb92e5
 

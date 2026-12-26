@@ -1,0 +1,146 @@
+// The menu. Phones: a button opens a full-width list. Desktops: a row with drop-down submenus.
+// The "js" class is set on <html> only when scripts run; without it everything stays open.
+
+$desktop: 60rem;
+
+.site-header .wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-nav {
+  flex-basis: 100%;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  a,
+  .menu-label {
+    padding: 0.625rem 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  [aria-current] {
+    font-weight: 700;
+  }
+
+  ul ul {
+    flex-basis: 100%;
+    padding-left: 1rem;
+  }
+}
+
+.menu-toggle,
+.submenu-toggle {
+  display: none;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  .js & {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.menu-toggle {
+  .js & {
+    padding: 0 1rem;
+    border: 1px solid;
+    border-radius: 0.25rem;
+  }
+
+  .js &[aria-expanded="false"] + .site-nav > ul {
+    display: none;
+  }
+}
+
+.submenu-toggle {
+  gap: 0.5rem;
+  padding: 0;
+
+  &[aria-label] {
+    justify-content: center;
+  }
+
+  &::after {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid;
+    border-width: 0 2px 2px 0;
+    content: "";
+    transform: translateY(-25%) rotate(45deg);
+  }
+
+  &[aria-expanded="true"]::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+
+  .js &[aria-expanded="false"] + ul {
+    display: none;
+  }
+}
+
+.js .menu-label {
+  display: none;
+}
+
+@media (min-width: $desktop) {
+  .site-nav {
+    flex-basis: auto;
+
+    > ul {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    li {
+      position: relative;
+    }
+  }
+
+  .js {
+    .menu-toggle {
+      display: none;
+    }
+
+    .menu-toggle[aria-expanded="false"] + .site-nav > ul {
+      display: flex;
+    }
+
+    .site-nav ul ul {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      z-index: 1;
+      padding: 0.5rem 1rem;
+      border: 1px solid #ddd;
+      background: #fff;
+      white-space: nowrap;
+    }
+  }
+}

@@ -11,6 +11,7 @@ group :jekyll_plugins do
 end
 
 group :test do
+  gem "ferrum", "~> 0.17"
   gem "html-proofer", "~> 5.0"
   gem "minitest", "~> 5.25"
 end

@@ -47,15 +47,6 @@ Acceptance criteria:
 - [ ] Other copies deleted, with `redirect_from` for their URLs
 - [ ] No article title is used twice
 
-### T-012 Set up typography
-Tags: #design #phase-3
-
-Webfont with full Greek support, e.g. Noto Sans or Inter. Depends on T-010.
-
-Acceptance criteria:
-- [ ] Font is self-hosted and covers Greek fully
-- [ ] Article text is about 70 characters wide
-
 ### T-013 Define the colour palette
 Tags: #design #accessibility #phase-3
 
@@ -233,32 +224,30 @@ Depends on T-005.
 Acceptance criteria:
 - [ ] Valid `Physician` schema published
 
-## Ready [ready]
+### T-034 Let the tests run while the local server is up
+Tags: #infrastructure #testing
 
-### T-011 Build the responsive navigation
-Tags: #layout #mobile #phase-3
-
-Mobile-first. Depends on T-010.
+`bin/test` and `bin/serve` both write to `_site`, so the test build fails if the server is running.
 
 Acceptance criteria:
-- [ ] Menu toggle is CSS-only or tiny vanilla JS
-- [ ] No horizontal overflow at 360 px
+- [ ] `bin/test` builds into its own output folder
+- [ ] `bin/test` passes while `bin/serve` is running
+- [ ] The deploy workflow still publishes the exact build that was tested
+
+## Ready [ready]
+
+### T-012 Set up typography
+Tags: #design #phase-3
+
+Webfont with full Greek support, e.g. Noto Sans or Inter. Depends on T-010.
+
+Acceptance criteria:
+- [ ] Font is self-hosted and covers Greek fully
+- [ ] Article text is about 70 characters wide
 
 ## In Progress [doing] (WIP 1)
 
 ## Review [review]
-
-### T-004 Decide the redesign approach
-Tags: #decision #phase-3
-
-Choose A (restyle Porto), B (rewrite layouts with lightweight CSS) or C (maintained theme). PLAN.md recommends B, and the Phase 3 and 4 cards assume it.
-
-Acceptance criteria:
-- [x] Approach chosen and recorded in PLAN.md
-- [x] Phase 3 and 4 cards revised if the choice is not B
-
-Notes:
-B chosen on 2026-12-26 and recorded in PLAN.md. The Phase 3 and 4 cards already assume B, so none needed revising.
 
 ## Done [done]
 
@@ -339,3 +328,29 @@ Acceptance criteria:
 
 Notes:
 `_layouts/default.html` with `site-header.html`, `site-footer.html` and `assets/css/site.scss` (partials in `_sass/`). The 404 page moved first, as no other card covered it; every other page is byte-identical to the previous build. Porto's Sass sources are no longer published. Social links are left out of the new footer until T-006 and T-021.
+
+### T-004 Decide the redesign approach
+Tags: #decision #phase-3
+
+Choose A (restyle Porto), B (rewrite layouts with lightweight CSS) or C (maintained theme). PLAN.md recommends B, and the Phase 3 and 4 cards assume it.
+
+Acceptance criteria:
+- [x] Approach chosen and recorded in PLAN.md
+- [x] Phase 3 and 4 cards revised if the choice is not B
+
+Notes:
+B chosen on 2026-12-26 and recorded in PLAN.md. The Phase 3 and 4 cards already assume B, so none needed revising.
+
+### T-011 Build the responsive navigation
+Tags: #layout #mobile #phase-3
+
+Mobile-first. Depends on T-010.
+
+Acceptance criteria:
+- [x] Menu toggle is tiny vanilla JS; without JavaScript the full menu stays visible
+- [x] No horizontal overflow at 360 px
+- [x] Submenus open on click or tap, and close with Escape or a click elsewhere
+- [x] Current page is marked in the menu
+
+Notes:
+`assets/js/site.js` and `_sass/_navigation.scss`. Tests drive headless Chrome through the `ferrum` gem. `bin/test` and `bin/serve` cannot run at the same time, as both write to `_site`.
