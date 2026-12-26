@@ -13,15 +13,6 @@ Acceptance criteria:
 - [ ] Dark palette follows `prefers-color-scheme`
 - [ ] Dark palette meets WCAG AA contrast
 
-### T-024 Replace low-resolution images
-Tags: #assets #performance #phase-4
-
-6–20 KB JPEGs are currently stretched to 1,140 px.
-
-Acceptance criteria:
-- [ ] Images properly sized, in WebP or AVIF
-- [ ] Images use `loading="lazy"`
-
 ### T-026 Review the publication PDFs
 Tags: #assets #phase-4
 
@@ -92,14 +83,6 @@ Acceptance criteria:
 - [ ] Favicon matches the new logo
 
 ## Ready [ready]
-
-### T-025 Reach the Lighthouse target
-Tags: #performance #accessibility #seo #phase-4
-
-Depends on T-022, T-023 and T-024.
-
-Acceptance criteria:
-- [ ] Performance, accessibility and SEO each score at least 95 on mobile
 
 ## In Progress [doing] (WIP 1)
 
@@ -464,3 +447,26 @@ Acceptance criteria:
 
 Notes:
 `bin/test` builds into `_test_site`; `bin/serve` keeps `_site`. The second criterion was checked by hand, with a preview running during the tests. `bin/serve` creates `_test_site` first, because Jekyll only ignores folders that exist when it starts. The deploy workflow now uploads `_test_site`: check the first deployment after this change.
+
+### T-025 Reach the Lighthouse target
+Tags: #performance #accessibility #seo #phase-4
+
+Depends on T-022, T-023 and T-024.
+
+Acceptance criteria:
+- [x] Performance, accessibility and SEO each score at least 95 on mobile
+
+Notes:
+Measured on 2026-12-26 with Lighthouse 13.9.1 (mobile) on a local build served with gzip, as on GitHub Pages: 100 for performance, accessibility, best practices and SEO on the homepage, an article, a category page and the publications page. Nothing had to change, T-024 included.
+
+### T-024 Replace low-resolution images
+Tags: #assets #performance #phase-4
+
+6–20 KB JPEGs are currently stretched to 1,140 px.
+
+Acceptance criteria:
+- [ ] Images properly sized, in WebP or AVIF
+- [ ] Images use `loading="lazy"`
+
+Notes:
+Closed on 2026-12-26 without work, by the owner's decision: the stretched images went with the old template, and T-025 scored 100 as it is. The criteria stay unticked because the two remaining images were not converted.
