@@ -1,6 +1,7 @@
-// Every colour on the site. Use the names elsewhere, never raw values.
+// Every colour on the site, in a light and a dark version. Use the names elsewhere, never raw values.
 
 :root {
+  color-scheme: light dark;
   --accent: #b91c1c;
   --accent-strong: #8f1515;
   --on-accent: #fff;
@@ -9,4 +10,17 @@
   --surface: #fff;
   --surface-muted: #f7f4f2;
   --line: #e5dfdc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #f28b82;
+    --accent-strong: #f7aaa3;
+    --on-accent: #2a0f0d;
+    --text: #ece6e3;
+    --text-muted: #b3a9a5;
+    --surface: #1c1817;
+    --surface-muted: #282322;
+    --line: #3d3634;
+  }
 }

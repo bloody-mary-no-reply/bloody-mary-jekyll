@@ -4,15 +4,6 @@ Goals, approach options and constraints live in [PLAN.md](../PLAN.md). Every car
 
 ## Backlog
 
-### T-014 Add dark mode
-Tags: #design #optional #phase-3
-
-Depends on T-013.
-
-Acceptance criteria:
-- [ ] Dark palette follows `prefers-color-scheme`
-- [ ] Dark palette meets WCAG AA contrast
-
 ### T-029 Introduce cleaner article URLs
 Tags: #seo #optional #phase-5
 
@@ -507,3 +498,15 @@ Acceptance criteria:
 
 Notes:
 `assets/img/logo.svg` is the logo and the browser-tab icon; `favicon.ico` (16, 32 and 48 px) is made from it for older browsers, so remake it if the drawing changes. The reds repeat `--accent` and `--accent-strong`, and a test keeps them in step.
+
+### T-014 Add dark mode
+Tags: #design #optional #phase-3
+
+Depends on T-013. Chosen on 2026-12-26: a warm dark palette that follows the device, without a switch on the page.
+
+Acceptance criteria:
+- [x] Dark palette follows `prefers-color-scheme`
+- [x] Dark palette meets WCAG AA contrast
+
+Notes:
+Only `_sass/_colours.scss` changed. The accent becomes a lighter coral in the dark, because the red is too dark to read there. The contrast code of `colour_test.rb` moved to `test/contrast_helper.rb`, shared by both tests.
