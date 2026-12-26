@@ -29,6 +29,8 @@ exclude:
   - bin/
   - test/
   - PLAN.md
+  - CLAUDE.md
+  - docs/
   - vendor/
   - assets/vendor/**/*.md
   - Gemfile
