@@ -153,16 +153,6 @@ Acceptance criteria:
 - [ ] Logo is an SVG, sharp at any size and legible on phones
 - [ ] Favicon matches the new logo
 
-### T-036 Update the job title across the site
-Tags: #content
-
-The site gives an old grade and hospital name. The current title is Επιμελήτρια Α', Ωνάσειο Νοσοκομείο, since 2023 (T-005). It goes live with the redesign, not before. Only `index.markdown` is left: the article author box (T-017) and CV (T-019) already have it, from `author.job_title` in `_config.yml`.
-
-Acceptance criteria:
-- [ ] Current title used on the homepage
-- [x] Current title used on the CV
-- [x] CV keeps the earlier post (Επιμελήτρια Β', 2016 to 2022) as history
-
 ### T-037 Correct missing spaces after punctuation in articles
 Tags: #content
 
@@ -175,45 +165,9 @@ Acceptance criteria:
 
 ## Ready [ready]
 
-### T-015 Redesign the homepage
-Tags: #page #phase-3
-
-Replace the Revolution Slider. Depends on T-005, T-007, T-008 and T-010.
-
-Acceptance criteria:
-- [ ] Static hero with photo, name, title and two calls to action (CV and articles)
-- [ ] Short intro, latest articles and areas of expertise
-- [ ] Revolution Slider no longer used
-- [ ] Counters handled as decided in T-008
-- [ ] The general text about haematology moves to `/haematology`
-- [ ] Current job title used (the rest of T-036)
-
 ## In Progress [doing] (WIP 1)
 
 ## Review [review]
-
-### T-007 Decide on branding, logo and photo
-Tags: #decision #phase-3
-
-Keep the red branding and current logo, or start afresh? Is there a recent professional photo to use?
-
-Acceptance criteria:
-- [x] Branding and logo direction chosen
-- [x] Photo supplied, or agreed to go without
-
-Notes:
-Decided on 2026-12-26: keep the red, slightly deeper, and the current logo for now (new logo: T-035). Photo, decided the same day: the portrait on https://www.onasseio.gr/el/iatroi/theoni-kanellopoulou (364 × 400 px). Confirm the hospital's permission before the redesign goes live; a larger original would be welcome.
-
-### T-008 Decide on the homepage counters
-Tags: #decision #content
-
-Are 28 / 47 / 17 / 120 still accurate? They could be computed from the data files instead.
-
-Acceptance criteria:
-- [x] Decision made: keep, correct, compute or remove
-
-Notes:
-Decided on 2026-12-26: keep them as plain numbers linking to their pages. They were already computed from the data files.
 
 ## Done [done]
 
@@ -420,3 +374,55 @@ Acceptance criteria:
 
 Notes:
 The page became `contact.html` (same address). The address comes from `email` in `_config.yml`. No note about emergencies, by the owner's decision.
+
+### T-015 Redesign the homepage
+Tags: #page #phase-3
+
+Replace the Revolution Slider. Depends on T-005, T-007, T-008 and T-010.
+
+Acceptance criteria:
+- [x] Static hero with photo, name, title and two calls to action (CV and articles)
+- [x] Short intro, latest articles and areas of expertise
+- [x] Revolution Slider no longer used
+- [x] Counters handled as decided in T-008
+- [x] The general text about haematology moves to `/haematology`
+- [x] Current job title used (the rest of T-036)
+
+Notes:
+The page became `index.html` (same address), styled in `_sass/_home.scss`, with the numbers in `_includes/numbers.html`. No page loads Porto any more; its files are still in the repository. The new photo is also on the CV and in the author box: confirm the hospital's permission before release. The tests compare the texts with `test/fixtures/home_texts.yml`.
+
+### T-007 Decide on branding, logo and photo
+Tags: #decision #phase-3
+
+Keep the red branding and current logo, or start afresh? Is there a recent professional photo to use?
+
+Acceptance criteria:
+- [x] Branding and logo direction chosen
+- [x] Photo supplied, or agreed to go without
+
+Notes:
+Decided on 2026-12-26: keep the red, slightly deeper, and the current logo for now (new logo: T-035). Photo, decided the same day: the portrait on https://www.onasseio.gr/el/iatroi/theoni-kanellopoulou (364 × 400 px). Confirm the hospital's permission before the redesign goes live; a larger original would be welcome.
+
+### T-008 Decide on the homepage counters
+Tags: #decision #content
+
+Are 28 / 47 / 17 / 120 still accurate? They could be computed from the data files instead.
+
+Acceptance criteria:
+- [x] Decision made: keep, correct, compute or remove
+
+Notes:
+Decided on 2026-12-26: keep them as plain numbers linking to their pages. They were already computed from the data files.
+
+### T-036 Update the job title across the site
+Tags: #content
+
+The site gives an old grade and hospital name. The current title is Επιμελήτρια Α', Ωνάσειο Νοσοκομείο, since 2023 (T-005). It goes live with the redesign, not before. Only `index.markdown` is left: the article author box (T-017) and CV (T-019) already have it, from `author.job_title` in `_config.yml`.
+
+Acceptance criteria:
+- [x] Current title used on the homepage
+- [x] Current title used on the CV
+- [x] CV keeps the earlier post (Επιμελήτρια Β', 2016 to 2022) as history
+
+Notes:
+The homepage was the last place, done with T-015.

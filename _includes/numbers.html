@@ -1,0 +1,9 @@
+{%- assign publications = site.data.international_publications.size | plus: site.data.greek_publications.size -%}
+{%- assign announcements = site.data.international_announcements.size | plus: site.data.greek_announcements.size -%}
+{%- assign presentations = site.data.talks.size | plus: site.data.reviews.size | plus: site.data.bibliographies.size | plus: site.data.case_reports.size -%}
+<section class="numbers" aria-label="Σε αριθμούς">
+  <a href="{{ "/publications" | relative_url }}"><strong>{{ publications }}</strong> <span>Δημοσιεύσεις</span></a>
+  <a href="{{ "/announcements" | relative_url }}"><strong>{{ announcements }}</strong> <span>Ανακοινώσεις</span></a>
+  <a href="{{ "/presentations" | relative_url }}"><strong>{{ presentations }}</strong> <span>Παρουσιάσεις</span></a>
+  <a href="{{ "/articles" | relative_url }}"><strong>{{ site.posts.size }}</strong> <span>Άρθρα</span></a>
+</section>

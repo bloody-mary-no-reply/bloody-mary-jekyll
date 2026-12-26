@@ -1,0 +1,49 @@
+---
+title: Θεώνη Κανελλοπούλου - Αιματολόγος
+layout: default
+---
+{% assign articles_menu = site.data.menu | where: "link", "/articles" | first %}
+<div class="home">
+  <section class="hero">
+    <div>
+      <h1>{{ site.author.name }}</h1>
+      <p class="hero-title">Αιματολόγος, {{ site.author.job_title }}</p>
+      <p class="hero-actions">
+        <a class="button" href="{{ "/cv" | relative_url }}">Βιογραφικό</a>
+        <a class="button button-quiet" href="{{ "/articles" | relative_url }}">Άρθρα</a>
+      </p>
+    </div>
+    <img src="{{ "/assets/img/theoni-kanellopoulou.jpg" | relative_url }}" alt="{{ site.author.name }}" width="364" height="400">
+  </section>
+
+  <section>
+    <h2>Καλώς ήλθατε στην ιστοσελίδα μου</h2>
+    <p>
+      Ονομάζομαι <a href="{{ "/cv" | relative_url }}">Θεώνη Κανελλοπούλου</a> και είμαι Αιματολόγος - Επιμελήτρια Α' στο Ωνάσειο Νοσοκομείο.
+      Κύριο κλινικό και επιστημονικό μου ενδιαφέρον είναι ο τομέας της αιμόστασης (διερεύνηση και αντιμετώπιση
+      θρομβοφιλίας - αιμορραγικής διάθεσης) και η αιματολογία της κύησης.
+    </p>
+    <p>
+      Διαθέτω πλούσιο <a href="{{ "/publications" | relative_url }}">ερευνητικό έργο</a>, δημοσιευμένο τόσο σε ξένα όσο και ελληνικά περιοδικά.
+      Υπάρχουν αναλυτικές πληροφορίες για τις <a href="{{ "/publications" | relative_url }}">Δημοσιεύσεις</a> αυτές, καθώς και για τις
+      <a href="{{ "/announcements" | relative_url }}">Ανακοινώσεις</a> και <a href="{{ "/presentations" | relative_url }}">Παρουσιάσεις</a> στις οποίες έχω λάβει μέρος.
+      Επιπρόσθετα, στον ιστότοπο υπάρχει ειδικό τμήμα αφιερωμένο σε σύντομα, <a href="{{ "/articles" | relative_url }}">εκλαϊκευμένα άρθρα και συμβουλές</a> το οποίο ανανεώνεται συχνά και μπορεί να ενδιαφέρει μια ευρύτερη ομάδα ανθρώπων.
+    </p>
+  </section>
+
+  <section>
+    <h2>Θέματα</h2>
+    <ul class="expertise">
+      {% for item in articles_menu.items %}
+        <li><a href="{{ item.link | relative_url }}">{{ item.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Πρόσφατα άρθρα</h2>
+    {% include article-list.html posts=site.posts limit=3 heading="h3" %}
+  </section>
+
+  {% include numbers.html %}
+</div>

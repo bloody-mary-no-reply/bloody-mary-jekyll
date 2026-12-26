@@ -15,6 +15,12 @@
   }
 }
 
+.button-quiet {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--accent);
+}
+
 // Dates, categories and other details beside the main text.
 .meta {
   color: var(--text-muted);
