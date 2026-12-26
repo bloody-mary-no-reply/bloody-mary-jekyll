@@ -32,8 +32,6 @@ exclude:
   - CLAUDE.md
   - docs/
   - vendor/
-  - assets/vendor/**/*.md
-  - assets/vendor/**/*.scss
   - Gemfile
   - Gemfile.lock
   - node_modules/

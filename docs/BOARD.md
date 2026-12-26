@@ -4,24 +4,6 @@ Goals, approach options and constraints live in [PLAN.md](../PLAN.md). Every car
 
 ## Backlog [width 2]
 
-### T-006 Confirm which social links are in use
-Tags: #decision #content
-
-Facebook, Twitter/X and LinkedIn are the candidates.
-
-Acceptance criteria:
-- [ ] Each link marked keep or remove
-
-### T-009 Resolve duplicate articles
-Tags: #content #seo #phase-2
-
-14 titles are used twice in `_posts` (some identical, some a later rewrite). The owner decides which copy to keep.
-
-Acceptance criteria:
-- [ ] Copy to keep chosen for each of the 14 titles
-- [ ] Other copies deleted, with `redirect_from` for their URLs
-- [ ] No article title is used twice
-
 ### T-014 Add dark mode
 Tags: #design #optional #phase-3
 
@@ -30,32 +12,6 @@ Depends on T-013.
 Acceptance criteria:
 - [ ] Dark palette follows `prefers-color-scheme`
 - [ ] Dark palette meets WCAG AA contrast
-
-### T-021 Replace Font Awesome with inline SVG icons
-Tags: #assets #phase-3
-
-Depends on T-006 and T-010.
-
-Acceptance criteria:
-- [ ] A handful of inline SVG icons cover every icon in use
-- [ ] Font Awesome 4 no longer loaded
-
-### T-022 Remove unused Porto assets
-Tags: #cleanup #phase-4
-
-`assets/css/skins` (4.7 MB), `theme-shop.css`, `assets/vendor/*` (9 MB) and the demo images (`porto-preview`, `mockup-porto`, `parallax-*`, `home-concept-*` and so on). Depends on the Phase 3 cards.
-
-Acceptance criteria:
-- [ ] Listed assets deleted
-- [ ] Nothing on the site references them
-
-### T-023 Drop jQuery
-Tags: #cleanup #performance #phase-4
-
-Depends on T-011, T-015 and T-018.
-
-Acceptance criteria:
-- [ ] No page loads jQuery or a jQuery plugin
 
 ### T-024 Replace low-resolution images
 Tags: #assets #performance #phase-4
@@ -165,9 +121,46 @@ Acceptance criteria:
 
 ## Ready [ready]
 
+### T-009 Resolve duplicate articles
+Tags: #content #seo #phase-2
+
+14 titles are used twice in `_posts` (some identical, some a later rewrite). The owner decides which copy to keep.
+
+Acceptance criteria:
+- [ ] Copy to keep chosen for each of the 14 titles
+- [ ] Other copies deleted, with `redirect_from` for their URLs
+- [ ] No article title is used twice
+
 ## In Progress [doing] (WIP 1)
 
 ## Review [review]
+
+### T-006 Confirm which social links are in use
+Tags: #decision #content
+
+Facebook, Twitter/X and LinkedIn are the candidates. The addresses from the old header:
+
+- https://www.facebook.com/thrombophilia.pregnancy/
+- https://twitter.com/drkanellopoulou
+- https://gr.linkedin.com/in/theoni-kanellopoulou-09695875
+
+Acceptance criteria:
+- [x] Each link marked keep or remove
+
+Notes:
+Decided on 2026-12-26: remove all three. The new design already shows none.
+
+### T-021 Replace Font Awesome with inline SVG icons
+Tags: #assets #phase-3
+
+Depends on T-006 and T-010.
+
+Acceptance criteria:
+- [x] A handful of inline SVG icons cover every icon in use
+- [x] Font Awesome 4 no longer loaded
+
+Notes:
+Nothing to build: the new design uses no icon font, and T-006 leaves no social icons. Font Awesome was deleted in T-022.
 
 ## Done [done]
 
@@ -438,3 +431,26 @@ Acceptance criteria:
 
 Notes:
 One condition in `_includes/site-footer.html`, on the homepage address.
+
+### T-022 Remove unused Porto assets
+Tags: #cleanup #phase-4
+
+`assets/css/skins` (4.7 MB), `theme-shop.css`, `assets/vendor/*` (9 MB) and the demo images (`porto-preview`, `mockup-porto`, `parallax-*`, `home-concept-*` and so on). Depends on the Phase 3 cards.
+
+Acceptance criteria:
+- [x] Listed assets deleted
+- [x] Nothing on the site references them
+
+Notes:
+Deleted 377 unused files (16.7 MB), including the old CV photo and five stock pictures; all remain in Git history. `test/cleanup_test.rb` now fails if an unused design file, layout or include is left behind. Two duplicate PDFs with "(1)" in their names are kept for T-026.
+
+### T-023 Drop jQuery
+Tags: #cleanup #performance #phase-4
+
+Depends on T-011, T-015 and T-018.
+
+Acceptance criteria:
+- [x] No page loads jQuery or a jQuery plugin
+
+Notes:
+Done by T-015 (last page using it) and T-022 (files deleted).
