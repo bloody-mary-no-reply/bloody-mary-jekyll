@@ -1,0 +1,20 @@
+{%- comment -%} Who the doctor is, for search engines. Only what the homepage shows. {%- endcomment -%}
+{%- assign post = site.author.job_title | split: ", " -%}
+{%- assign articles_menu = site.data.menu | where: "link", "/articles" | first -%}
+{%- assign topics = articles_menu.items | map: "title" -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ "/#person" | absolute_url | jsonify }},
+  "name": {{ site.author.name | jsonify }},
+  "honorificSuffix": {{ site.tagline | jsonify }},
+  "jobTitle": {{ post[0] | jsonify }},
+  "hasOccupation": { "@type": "Occupation", "name": "Αιματολόγος" },
+  "worksFor": { "@type": "Hospital", "name": {{ post[1] | jsonify }} },
+  "knowsAbout": {{ topics | jsonify }},
+  "image": {{ "/assets/img/theoni-kanellopoulou.jpg" | absolute_url | jsonify }},
+  "url": {{ "/" | absolute_url | jsonify }},
+  "email": {{ site.email | prepend: "mailto:" | jsonify }}
+}
+</script>

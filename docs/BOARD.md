@@ -31,14 +31,6 @@ Acceptance criteria:
 - [ ] Owner confirms analytics are wanted and picks a service
 - [ ] Chosen service records page views
 
-### T-032 Add structured data for local search
-Tags: #seo #phase-5
-
-Depends on T-005.
-
-Acceptance criteria:
-- [ ] Valid `Physician` schema published
-
 ### T-035 Design a new logo
 Tags: #design #optional
 
@@ -500,3 +492,15 @@ Acceptance criteria:
 
 Notes:
 The file name ended in `..md`; it now ends in `.md`, and `redirect_from` covers the old address. The new address is in `test/fixtures/baseline_paths.txt`, so it has to keep working too.
+
+### T-032 Add structured data for local search
+Tags: #seo #phase-5
+
+Depends on T-005. `Person` rather than `Physician`, decided on 2026-12-26: `Physician` describes a practice with an address, and the site gives none.
+
+Acceptance criteria:
+- [x] Valid `Person` schema published on the homepage
+- [x] It says only what the site already shows
+
+Notes:
+`_includes/person.html`, on the homepage only. The post and hospital come from `author.job_title` in `_config.yml`, split at the comma, so keep the form "post, hospital". After the release, check the page with https://validator.schema.org.
