@@ -54,17 +54,6 @@ class MetadataTest < Minitest::Test
 
   private
 
-  # Every page a visitor can land on: skips redirect stubs and Google's raw verification file.
-  def content_pages
-    @content_pages ||= html_pages
-      .reject { |path, html| path.start_with?("google") || html.include?('http-equiv="refresh"') }
-      .transform_values { |html| parse(html) }
-  end
-
-  def parse(html)
-    Nokogiri::HTML(html)
-  end
-
   def meta(doc, attribute, name)
     doc.at(%(meta[#{attribute}="#{name}"]))&.[]("content")&.then { |content| content.strip.empty? ? nil : content }
   end

@@ -1,0 +1,38 @@
+// Page frame: header, menu, main content and footer.
+
+.wrapper {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+.site-header {
+  border-bottom: 1px solid #ddd;
+}
+
+.site-nav {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+  }
+
+  ul ul {
+    font-size: 0.875rem;
+  }
+}
+
+.site-footer {
+  margin-top: 3rem;
+  border-top: 1px solid #ddd;
+
+  h2 {
+    font-size: 1.125rem;
+  }
+}

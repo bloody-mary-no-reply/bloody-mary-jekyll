@@ -17,4 +17,15 @@ module SiteHelper
   def pages_matching(pattern)
     html_pages.select { |_, html| html.match?(pattern) }.keys
   end
+
+  # Every page a visitor can land on: skips redirect stubs and Google's raw verification file.
+  def content_pages
+    @content_pages ||= html_pages
+      .reject { |path, html| path.start_with?("google") || html.include?('http-equiv="refresh"') }
+      .transform_values { |html| parse(html) }
+  end
+
+  def parse(html)
+    Nokogiri::HTML(html)
+  end
 end

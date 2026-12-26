@@ -47,15 +47,6 @@ Acceptance criteria:
 - [ ] Other copies deleted, with `redirect_from` for their URLs
 - [ ] No article title is used twice
 
-### T-011 Build the responsive navigation
-Tags: #layout #mobile #phase-3
-
-Mobile-first. Depends on T-010.
-
-Acceptance criteria:
-- [ ] Menu toggle is CSS-only or tiny vanilla JS
-- [ ] No horizontal overflow at 360 px
-
 ### T-012 Set up typography
 Tags: #design #phase-3
 
@@ -244,16 +235,14 @@ Acceptance criteria:
 
 ## Ready [ready]
 
-### T-010 Create the default layout and stylesheet
-Tags: #layout #phase-3
+### T-011 Build the responsive navigation
+Tags: #layout #mobile #phase-3
 
-Foundation for the other Phase 3 cards. Added beside Porto: each page moves over in its own card (T-015 to T-020). Depends on T-004.
+Mobile-first. Depends on T-010.
 
 Acceptance criteria:
-- [ ] One `default` layout with semantic `header`, `nav`, `main` and `footer`
-- [ ] A single stylesheet built with Jekyll's Sass
-- [ ] Pages not yet moved to the new layout look and work as before
-- [ ] Minima theme and the silenced Sass warnings in `_config.yml` removed
+- [ ] Menu toggle is CSS-only or tiny vanilla JS
+- [ ] No horizontal overflow at 360 px
 
 ## In Progress [doing] (WIP 1)
 
@@ -336,3 +325,17 @@ Acceptance criteria:
 
 Notes:
 Jekyll 4.4.1 on Ruby 3.4, pinned in `.ruby-version`. `test.yml` became `pages.yml`: it tests every push and deploys the tested build from `gh-pages`. Jekyll 4 would have changed the URL of the smoking-in-pregnancy post, so its old URL is pinned with `permalink` until T-028. Minima 2 stays, with its Sass deprecation warnings silenced; T-010 should remove it. Live since 2026-12-26: all 192 baseline URLs return 200 over HTTPS.
+
+### T-010 Create the default layout and stylesheet
+Tags: #layout #phase-3
+
+Foundation for the other Phase 3 cards. Added beside Porto: each page moves over in its own card (T-015 to T-020). Depends on T-004.
+
+Acceptance criteria:
+- [x] One `default` layout with semantic `header`, `nav`, `main` and `footer`
+- [x] A single stylesheet built with Jekyll's Sass
+- [x] Pages not yet moved to the new layout look and work as before
+- [x] Minima theme and the silenced Sass warnings in `_config.yml` removed
+
+Notes:
+`_layouts/default.html` with `site-header.html`, `site-footer.html` and `assets/css/site.scss` (partials in `_sass/`). The 404 page moved first, as no other card covered it; every other page is byte-identical to the previous build. Porto's Sass sources are no longer published. Social links are left out of the new footer until T-006 and T-021.

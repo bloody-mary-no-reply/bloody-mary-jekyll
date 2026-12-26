@@ -2,7 +2,6 @@ source "https://rubygems.org"
 
 # Built and deployed by .github/workflows/pages.yml. The Ruby version is pinned in .ruby-version.
 gem "jekyll", "~> 4.4"
-gem "minima", "~> 2.5"
 
 group :jekyll_plugins do
   gem "jekyll-feed"

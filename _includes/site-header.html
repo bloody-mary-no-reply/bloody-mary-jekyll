@@ -1,0 +1,27 @@
+<header class="site-header">
+  <div class="wrapper">
+    <a class="site-logo" href="{{ "/" | relative_url }}">
+      <img src="{{ "/assets/img/logo2.jpg" | relative_url }}" alt="{{ site.title }}" width="111" height="54">
+    </a>
+    <nav class="site-nav" aria-label="Κύριο μενού">
+      <ul>
+        {% for item in site.data.menu %}
+          <li>
+            {% if item.link %}
+              <a href="{{ item.link | relative_url }}">{{ item.title }}</a>
+            {% else %}
+              <span>{{ item.title }}</span>
+            {% endif %}
+            {% if item.items %}
+              <ul>
+                {% for child in item.items %}
+                  <li><a href="{{ child.link | relative_url }}">{{ child.title }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
