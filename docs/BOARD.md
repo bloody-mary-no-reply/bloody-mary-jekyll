@@ -12,26 +12,6 @@ Facebook, Twitter/X and LinkedIn are the candidates.
 Acceptance criteria:
 - [ ] Each link marked keep or remove
 
-### T-007 Decide on branding, logo and photo
-Tags: #decision #phase-3
-
-Keep the red branding and current logo, or start afresh? Is there a recent professional photo to use?
-
-Acceptance criteria:
-- [x] Branding and logo direction chosen
-- [ ] Photo supplied, or agreed to go without
-
-Notes:
-Decided on 2026-12-26: keep the red, slightly deeper, and the current logo for now (new logo: T-035). Photo proposed: the portrait on https://www.onasseio.gr/el/iatroi/theoni-kanellopoulou (364 × 400 px), subject to permission and ideally a larger original. Only T-015 needs it.
-
-### T-008 Decide on the homepage counters
-Tags: #decision #content
-
-Are 28 / 47 / 17 / 120 still accurate? They could be computed from the data files instead.
-
-Acceptance criteria:
-- [ ] Decision made: keep, correct, compute or remove
-
 ### T-009 Resolve duplicate articles
 Tags: #content #seo #phase-2
 
@@ -50,17 +30,6 @@ Depends on T-013.
 Acceptance criteria:
 - [ ] Dark palette follows `prefers-color-scheme`
 - [ ] Dark palette meets WCAG AA contrast
-
-### T-015 Redesign the homepage
-Tags: #page #phase-3
-
-Replace the Revolution Slider. Depends on T-005, T-007, T-008 and T-010.
-
-Acceptance criteria:
-- [ ] Static hero with photo, name, title and two calls to action (CV and articles)
-- [ ] Short intro, latest articles and areas of expertise
-- [ ] Revolution Slider no longer used
-- [ ] Counters handled as decided in T-008
 
 ### T-021 Replace Font Awesome with inline SVG icons
 Tags: #assets #phase-3
@@ -206,18 +175,45 @@ Acceptance criteria:
 
 ## Ready [ready]
 
-### T-020 Redesign the contact page
+### T-015 Redesign the homepage
 Tags: #page #phase-3
 
-No forms, address or map (decided on 2026-12-26). Depends on T-010.
+Replace the Revolution Slider. Depends on T-005, T-007, T-008 and T-010.
 
 Acceptance criteria:
-- [ ] Email shown in the new design
-- [x] Map or address included, or agreed to go without
+- [ ] Static hero with photo, name, title and two calls to action (CV and articles)
+- [ ] Short intro, latest articles and areas of expertise
+- [ ] Revolution Slider no longer used
+- [ ] Counters handled as decided in T-008
+- [ ] The general text about haematology moves to `/haematology`
+- [ ] Current job title used (the rest of T-036)
 
 ## In Progress [doing] (WIP 1)
 
 ## Review [review]
+
+### T-007 Decide on branding, logo and photo
+Tags: #decision #phase-3
+
+Keep the red branding and current logo, or start afresh? Is there a recent professional photo to use?
+
+Acceptance criteria:
+- [x] Branding and logo direction chosen
+- [x] Photo supplied, or agreed to go without
+
+Notes:
+Decided on 2026-12-26: keep the red, slightly deeper, and the current logo for now (new logo: T-035). Photo, decided the same day: the portrait on https://www.onasseio.gr/el/iatroi/theoni-kanellopoulou (364 × 400 px). Confirm the hospital's permission before the redesign goes live; a larger original would be welcome.
+
+### T-008 Decide on the homepage counters
+Tags: #decision #content
+
+Are 28 / 47 / 17 / 120 still accurate? They could be computed from the data files instead.
+
+Acceptance criteria:
+- [x] Decision made: keep, correct, compute or remove
+
+Notes:
+Decided on 2026-12-26: keep them as plain numbers linking to their pages. They were already computed from the data files.
 
 ## Done [done]
 
@@ -412,3 +408,15 @@ Acceptance criteria:
 
 Notes:
 The page became `haematology.html` (same address), styled in `_sass/_topics.scss`. The tests compare it with `test/fixtures/haematology_topics.yml`, so update both when the text changes. The introduction still ends in "..." and could use a full sentence.
+
+### T-020 Redesign the contact page
+Tags: #page #phase-3
+
+No forms, address or map (decided on 2026-12-26). Depends on T-010.
+
+Acceptance criteria:
+- [x] Email shown in the new design
+- [x] Map or address included, or agreed to go without
+
+Notes:
+The page became `contact.html` (same address). The address comes from `email` in `_config.yml`. No note about emergencies, by the owner's decision.

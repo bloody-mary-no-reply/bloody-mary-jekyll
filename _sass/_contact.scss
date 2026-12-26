@@ -1,0 +1,16 @@
+// The contact page.
+
+.contact {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding-block: 1rem;
+
+  .unbroken {
+    white-space: nowrap;
+  }
+
+  .button {
+    margin-top: 0.5rem;
+    padding-block: 0.625rem;
+  }
+}
