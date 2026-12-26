@@ -6,7 +6,7 @@ Run locally with `bin/serve` → http://127.0.0.1:4000
 
 ## Open questions
 
-- [ ] Which approach (see [Approach](#approach))? Recommendation: **B**.
+- [x] Which approach (see [Approach](#approach))? Decided: **B** (T-004).
 - [ ] Correct contact email: `kanellopoulou@haematologist.gr` (footer) or `theokanel@gmail.com` (contact page)?
 - [ ] Is "Επιμελήτρια, Ωνάσειο Καρδιοχειρουργικό Κέντρο" still current?
 - [ ] Which social links are still in use (Facebook, Twitter/X, LinkedIn)?
@@ -21,7 +21,7 @@ Run locally with `bin/serve` → http://127.0.0.1:4000
 | **B** | Rewrite layouts and includes with lightweight modern CSS; drop Porto | More work up front; same content and URLs, works well on phones, a fraction of the size |
 | C | Switch to a maintained theme (e.g. Minimal Mistakes) | Fast polish; looks generic and page markup still needs rewriting |
 
-The phases below assume **B**.
+**Decision (2026-12-26, T-004):** B. The phases below follow it. Pages move to the new layout one at a time, beside Porto, and nothing is released to `gh-pages` until the last page has moved.
 
 ## Phase 0 — Safety net
 

@@ -4,15 +4,6 @@ Goals, approach options and constraints live in [PLAN.md](../PLAN.md). Every car
 
 ## Backlog
 
-### T-004 Decide the redesign approach
-Tags: #decision #phase-3
-
-Choose A (restyle Porto), B (rewrite layouts with lightweight CSS) or C (maintained theme). PLAN.md recommends B, and the Phase 3 and 4 cards assume it.
-
-Acceptance criteria:
-- [ ] Approach chosen and recorded in PLAN.md
-- [ ] Phase 3 and 4 cards revised if the choice is not B
-
 ### T-005 Confirm the current job title
 Tags: #decision #content
 
@@ -55,15 +46,6 @@ Acceptance criteria:
 - [ ] Copy to keep chosen for each of the 14 titles
 - [ ] Other copies deleted, with `redirect_from` for their URLs
 - [ ] No article title is used twice
-
-### T-010 Create the default layout and stylesheet
-Tags: #layout #phase-3
-
-Foundation for the other Phase 3 cards. Depends on T-004.
-
-Acceptance criteria:
-- [ ] One `default` layout with semantic `header`, `nav`, `main` and `footer`
-- [ ] A single stylesheet built with Jekyll's Sass
 
 ### T-011 Build the responsive navigation
 Tags: #layout #mobile #phase-3
@@ -262,9 +244,32 @@ Acceptance criteria:
 
 ## Ready [ready]
 
+### T-010 Create the default layout and stylesheet
+Tags: #layout #phase-3
+
+Foundation for the other Phase 3 cards. Added beside Porto: each page moves over in its own card (T-015 to T-020). Depends on T-004.
+
+Acceptance criteria:
+- [ ] One `default` layout with semantic `header`, `nav`, `main` and `footer`
+- [ ] A single stylesheet built with Jekyll's Sass
+- [ ] Pages not yet moved to the new layout look and work as before
+- [ ] Minima theme and the silenced Sass warnings in `_config.yml` removed
+
 ## In Progress [doing] (WIP 1)
 
 ## Review [review]
+
+### T-004 Decide the redesign approach
+Tags: #decision #phase-3
+
+Choose A (restyle Porto), B (rewrite layouts with lightweight CSS) or C (maintained theme). PLAN.md recommends B, and the Phase 3 and 4 cards assume it.
+
+Acceptance criteria:
+- [x] Approach chosen and recorded in PLAN.md
+- [x] Phase 3 and 4 cards revised if the choice is not B
+
+Notes:
+B chosen on 2026-12-26 and recorded in PLAN.md. The Phase 3 and 4 cards already assume B, so none needed revising.
 
 ## Done [done]
 
