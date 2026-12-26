@@ -1,0 +1,73 @@
+// The article page: one centred column.
+
+.article {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding-block: 1rem;
+
+  h1 {
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  .prose {
+    margin-block: 2rem 3rem;
+  }
+}
+
+.category {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.author {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--surface-muted);
+
+  img {
+    flex: none;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.author-name {
+  font-weight: 700;
+}
+
+.related {
+  margin-top: 3rem;
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .meta {
+    display: block;
+  }
+}

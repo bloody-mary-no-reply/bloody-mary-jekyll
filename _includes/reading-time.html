@@ -1,0 +1,3 @@
+{%- comment -%} 200 words a minute, rounded up {%- endcomment -%}
+{%- assign minutes = include.words | divided_by: 200.0 | ceil | at_least: 1 -%}
+{{ minutes }} {% if minutes == 1 %}λεπτό{% else %}λεπτά{% endif %} ανάγνωσης

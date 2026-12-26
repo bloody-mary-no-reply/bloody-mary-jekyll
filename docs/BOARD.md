@@ -62,15 +62,6 @@ Acceptance criteria:
 - [ ] Revolution Slider no longer used
 - [ ] Counters handled as decided in T-008
 
-### T-016 Redesign the articles index
-Tags: #page #phase-3
-
-Excerpts are already split on `<!--break-->`. Depends on T-010.
-
-Acceptance criteria:
-- [ ] Cards or list grouped by category
-- [ ] Each entry shows its date and excerpt
-
 ### T-018 Convert the haematology FAQ to native disclosure
 Tags: #page #phase-3
 
@@ -223,23 +214,32 @@ Acceptance criteria:
 ### T-036 Update the job title across the site
 Tags: #content
 
-The site gives an old grade and hospital name. The current title is Επιμελήτρια Α', Ωνάσειο Νοσοκομείο, since 2023 (T-005). It goes live with the redesign, not before. It appears in `cv.markdown`, `index.markdown` and `_layouts/post.html`.
+The site gives an old grade and hospital name. The current title is Επιμελήτρια Α', Ωνάσειο Νοσοκομείο, since 2023 (T-005). It goes live with the redesign, not before. It appears in `cv.markdown` and `index.markdown`; the article author box already has it (T-017), from `author.job_title` in `_config.yml`.
 
 Acceptance criteria:
-- [ ] Current title used on the homepage, CV and article author box
+- [ ] Current title used on the homepage and CV
 - [ ] CV keeps the earlier post (Επιμελήτρια Β', 2016 to 2022) as history
+
+### T-037 Correct missing spaces after punctuation in articles
+Tags: #content
+
+About 70 places in 35 articles have no space after a full stop, comma or bracket, such as "τροφές.Φυσιολογικές". This is a deliberate exception to the PLAN.md rule that posts are not rewritten: only spaces are added. "ό,τι" is correct and must stay as it is. Best done after T-009, so copies due for deletion are not corrected too.
+
+Acceptance criteria:
+- [ ] Every article has a space after sentence punctuation and commas
+- [ ] "ό,τι", abbreviations, numbers and links are unchanged
+- [ ] No other text changes
 
 ## Ready [ready]
 
-### T-017 Redesign the article page
+### T-016 Redesign the articles index
 Tags: #page #phase-3
 
-Depends on T-010 and T-012.
+Excerpts are already split on `<!--break-->`. Depends on T-010.
 
 Acceptance criteria:
-- [ ] Clean reading layout with date, category and reading time
-- [ ] Related articles from the same category
-- [ ] Author box
+- [ ] Cards or list grouped by category
+- [ ] Each entry shows its date and excerpt
 
 ## In Progress [doing] (WIP 1)
 
@@ -385,3 +385,16 @@ Acceptance criteria:
 
 Notes:
 Confirmed on 2026-12-26: Επιμελήτρια Α', Ωνάσειο Νοσοκομείο (since 2023). T-036 applies it.
+
+### T-017 Redesign the article page
+Tags: #page #phase-3
+
+One centred column, without the old sidebar (chosen on 2026-12-26). Depends on T-010 and T-012.
+
+Acceptance criteria:
+- [x] Clean reading layout with date, category and reading time
+- [x] Up to three related articles from the same category, never a copy of the same article
+- [x] Author box with the current job title
+
+Notes:
+All 120 articles moved; their text and markup match the previous build. `greek-date.html` can be reused in T-016. The job title comes from `author.job_title` in `_config.yml`. The author photo is still the old CV photo (see T-007).
