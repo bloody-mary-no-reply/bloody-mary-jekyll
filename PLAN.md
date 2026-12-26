@@ -10,7 +10,8 @@ Run locally with `bin/serve` → http://127.0.0.1:4000
 - [ ] Correct contact email: `kanellopoulou@haematologist.gr` (footer) or `theokanel@gmail.com` (contact page)?
 - [ ] Is "Επιμελήτρια, Ωνάσειο Καρδιοχειρουργικό Κέντρο" still current?
 - [ ] Which social links are still in use (Facebook, Twitter/X, LinkedIn)?
-- [ ] Keep the red branding and current logo, or start afresh? Is there a recent professional photo to use?
+- [x] Keep the red branding and current logo, or start afresh? Decided: keep the red, slightly deeper, and the current logo until a new one is designed (T-007, T-035).
+- [ ] Is there a recent professional photo to use?
 - [ ] Are the homepage counters (28 / 47 / 17 / 120) still accurate? They could be computed from the data files instead.
 
 ## Approach

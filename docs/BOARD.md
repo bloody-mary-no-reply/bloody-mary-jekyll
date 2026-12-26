@@ -2,7 +2,7 @@
 
 Goals, approach options and constraints live in [PLAN.md](../PLAN.md). Every card must respect the constraints listed there.
 
-## Backlog
+## Backlog [width 2]
 
 ### T-005 Confirm the current job title
 Tags: #decision #content
@@ -26,8 +26,11 @@ Tags: #decision #phase-3
 Keep the red branding and current logo, or start afresh? Is there a recent professional photo to use?
 
 Acceptance criteria:
-- [ ] Branding and logo direction chosen
+- [x] Branding and logo direction chosen
 - [ ] Photo supplied, or agreed to go without
+
+Notes:
+Decided on 2026-12-26: keep the red, slightly deeper, and the current logo for now (new logo: T-035). The photo is still open; only T-015 needs it.
 
 ### T-008 Decide on the homepage counters
 Tags: #decision #content
@@ -234,16 +237,17 @@ Acceptance criteria:
 - [ ] `bin/test` passes while `bin/serve` is running
 - [ ] The deploy workflow still publishes the exact build that was tested
 
-## Ready [ready]
+### T-035 Design a new logo
+Tags: #design #optional
 
-### T-012 Set up typography
-Tags: #design #phase-3
-
-Webfont with full Greek support, e.g. Noto Sans or Inter. Depends on T-010.
+The current logo is a small JPEG that looks soft on modern screens, and no larger original exists. It stays until this card is done. Depends on T-013.
 
 Acceptance criteria:
-- [ ] Font is self-hosted and covers Greek fully
-- [ ] Article text is about 70 characters wide
+- [ ] New logo approved by the owner
+- [ ] Logo is an SVG, sharp at any size and legible on phones
+- [ ] Favicon matches the new logo
+
+## Ready [ready]
 
 ## In Progress [doing] (WIP 1)
 
@@ -354,3 +358,15 @@ Acceptance criteria:
 
 Notes:
 `assets/js/site.js` and `_sass/_navigation.scss`. Tests drive headless Chrome through the `ferrum` gem. `bin/test` and `bin/serve` cannot run at the same time, as both write to `_site`.
+
+### T-012 Set up typography
+Tags: #design #phase-3
+
+Noto Sans, chosen over Inter on 2026-12-26: its ν is easy to tell from a Latin v, and it is the smaller download. Depends on T-010.
+
+Acceptance criteria:
+- [x] Font is self-hosted and covers Greek fully
+- [x] Article text is about 70 characters wide
+
+Notes:
+`_sass/_typography.scss` and `assets/fonts/` (56 KB, regular to bold, with licence). Running text uses the `.prose` class, about 67 characters per line; the article page picks it up in T-017.
