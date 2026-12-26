@@ -2,7 +2,7 @@
 
 Goals, approach options and constraints live in [PLAN.md](../PLAN.md). Every card must respect the constraints listed there.
 
-## Backlog [width 2]
+## Backlog
 
 ### T-014 Add dark mode
 Tags: #design #optional #phase-3
@@ -31,23 +31,13 @@ Acceptance criteria:
 - [ ] Owner confirms analytics are wanted and picks a service
 - [ ] Chosen service records page views
 
-### T-035 Design a new logo
-Tags: #design #optional
-
-The current logo is a small JPEG that looks soft on modern screens, and no larger original exists. It stays until this card is done. Depends on T-013.
-
-Acceptance criteria:
-- [ ] New logo approved by the owner
-- [ ] Logo is an SVG, sharp at any size and legible on phones
-- [ ] Favicon matches the new logo
-
 ## Ready [ready]
 
 ## In Progress [doing] (WIP 1)
 
 ## Review [review]
 
-## Done [done]
+## Done [done] [width 3]
 
 ### T-001 Build the safety net
 Tags: #testing #phase-0
@@ -504,3 +494,16 @@ Acceptance criteria:
 
 Notes:
 `_includes/person.html`, on the homepage only. The post and hospital come from `author.job_title` in `_config.yml`, split at the comma, so keep the form "post, hospital". After the release, check the page with https://validator.schema.org.
+
+### T-035 Design a new logo
+Tags: #design #optional
+
+The current logo is a small JPEG that looks soft on modern screens, and no larger original exists. It stays until this card is done. Chosen on 2026-12-26: a single red blood cell, without the name beside it. Depends on T-013.
+
+Acceptance criteria:
+- [x] New logo approved by the owner
+- [x] Logo is an SVG, sharp at any size and legible on phones
+- [x] Favicon matches the new logo
+
+Notes:
+`assets/img/logo.svg` is the logo and the browser-tab icon; `favicon.ico` (16, 32 and 48 px) is made from it for older browsers, so remake it if the drawing changes. The reds repeat `--accent` and `--accent-strong`, and a test keeps them in step.
