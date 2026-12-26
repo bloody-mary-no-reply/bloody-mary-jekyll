@@ -36,3 +36,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules/
+
+# Minima 2 still uses Sass syntax that is deprecated but works
+sass:
+  silence_deprecations: [import, global-builtin, color-functions]

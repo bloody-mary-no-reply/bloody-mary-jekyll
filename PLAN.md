@@ -93,6 +93,6 @@ Status: see `bin/test`. Tests are grouped by phase: `site_test.rb` (Phase 0), `f
 
 ## Constraints
 
-- Must build on GitHub Pages with the `github-pages` gem (Jekyll 3.10, whitelisted plugins only); no custom plugins
+- Must deploy to GitHub Pages. GitHub Actions builds the site with Jekyll 4 on the Ruby pinned in `.ruby-version`, tests it and deploys pushes to `gh-pages`, the production branch (T-033)
 - All existing URLs must keep working, or redirect
 - Content (posts, `_data/*.yml`) is not rewritten, only presented differently

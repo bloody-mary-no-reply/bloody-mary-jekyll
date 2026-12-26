@@ -1,15 +1,15 @@
 source "https://rubygems.org"
 
-# Matches the gem versions GitHub Pages builds with: https://pages.github.com/versions/
-gem "github-pages", "~> 232", group: :jekyll_plugins
+# Built and deployed by .github/workflows/pages.yml. The Ruby version is pinned in .ruby-version.
+gem "jekyll", "~> 4.4"
+gem "minima", "~> 2.5"
 
 group :jekyll_plugins do
   gem "jekyll-feed"
+  gem "jekyll-redirect-from"
+  gem "jekyll-seo-tag"
   gem "jekyll-sitemap"
 end
-
-# Needed by `jekyll serve` on Ruby 3+
-gem "webrick", "~> 1.8"
 
 group :test do
   gem "html-proofer", "~> 5.0"

@@ -262,22 +262,25 @@ Acceptance criteria:
 
 ## Ready [ready]
 
+## In Progress [doing] (WIP 1)
+
 ### T-033 Update Ruby and Jekyll, still deploying to GitHub Pages
 Tags: #infrastructure #deployment
 
 GitHub Pages' built-in build is fixed at Jekyll 3.10 and Ruby 3.3, and the `github-pages` gem pins Jekyll 3.10 even in its latest release (233). Moving to Jekyll 4 and a newer Ruby means building the site in GitHub Actions and publishing the result to Pages. This replaces the PLAN.md constraint on the `github-pages` gem. Best done before T-010, so the new Sass is written for the newer compiler.
 
 Acceptance criteria:
-- [ ] PLAN.md constraint updated to allow a GitHub Actions build
-- [ ] `github-pages` gem replaced with current stable Jekyll 4, with every plugin and theme the site relies on declared explicitly
-- [ ] One supported Ruby version used by `bin/ruby-env.sh`, CI and the deploy workflow
-- [ ] `bin/ruby-env.sh` checks the actual Ruby version, not just that the Homebrew path exists
-- [ ] `bin/serve` works and `bin/test` passes, including the baseline of published paths
-- [ ] Workflow deploys to GitHub Pages from `main` only, after `bin/test` passes
+- [x] PLAN.md constraint updated to allow a GitHub Actions build
+- [x] `github-pages` gem replaced with current stable Jekyll 4, with every plugin and theme the site relies on declared explicitly
+- [x] One supported Ruby version used by `bin/ruby-env.sh`, CI and the deploy workflow
+- [x] `bin/ruby-env.sh` checks the actual Ruby version, not just that the Homebrew path exists
+- [x] `bin/serve` works and `bin/test` passes, including the baseline of published paths
+- [x] Workflow deploys to GitHub Pages from `gh-pages` (the production branch) only, after `bin/test` passes
 - [ ] Repository's Pages source switched to GitHub Actions (owner, in repository settings)
 - [ ] https://haematologist.gr serves the new build over HTTPS
 
-## In Progress [doing] (WIP 1)
+Notes:
+Jekyll 4.4.1 on Ruby 3.4, pinned in `.ruby-version`. `test.yml` became `pages.yml`: it tests every push and deploys the tested build from `gh-pages`. Jekyll 4 would have changed the URL of the smoking-in-pregnancy post, so its old URL is pinned with `permalink` until T-028. Minima 2 stays, with its Sass deprecation warnings silenced; T-010 should remove it. The last two criteria are met at go-live.
 
 ## Review [review]
 
