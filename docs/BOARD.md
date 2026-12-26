@@ -401,7 +401,7 @@ Acceptance criteria:
 - [x] Photo supplied, or agreed to go without
 
 Notes:
-Decided on 2026-12-26: keep the red, slightly deeper, and the current logo for now (new logo: T-035). Photo, decided the same day: the portrait on https://www.onasseio.gr/el/iatroi/theoni-kanellopoulou (364 × 400 px). Confirm the hospital's permission before the redesign goes live; a larger original would be welcome.
+Decided on 2026-12-26: keep the red, slightly deeper, and the current logo for now (new logo: T-035). Photo, decided the same day: the portrait on https://www.onasseio.gr/el/iatroi/theoni-kanellopoulou (364 × 400 px). The owner confirmed the hospital's permission on 2026-12-26; a larger original would be welcome.
 
 ### T-008 Decide on the homepage counters
 Tags: #decision #content
@@ -426,3 +426,15 @@ Acceptance criteria:
 
 Notes:
 The homepage was the last place, done with T-015.
+
+### T-038 Show the recent articles once on the homepage
+Tags: #layout #phase-3
+
+The homepage lists the latest articles, and the footer repeats them just below. Depends on T-015.
+
+Acceptance criteria:
+- [x] The homepage footer has no list of recent articles
+- [x] Every other page keeps the four newest articles in its footer
+
+Notes:
+One condition in `_includes/site-footer.html`, on the homepage address.

@@ -1,13 +1,15 @@
 <footer class="site-footer">
   <div class="wrapper">
-    <section>
-      <h2>Πρόσφατα άρθρα</h2>
-      <ul>
-        {% for post in site.posts limit:4 %}
-          <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-        {% endfor %}
-      </ul>
-    </section>
+    {% unless page.url == "/" %}
+      <section>
+        <h2>Πρόσφατα άρθρα</h2>
+        <ul>
+          {% for post in site.posts limit:4 %}
+            <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endunless %}
     <section>
       <h2>Επικοινωνία</h2>
       <p>Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
