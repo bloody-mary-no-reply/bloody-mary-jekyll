@@ -55,15 +55,6 @@ Acceptance criteria:
 - [ ] Owner confirms analytics are wanted and picks a service
 - [ ] Chosen service records page views
 
-### T-031 Add a medical disclaimer to the footer
-Tags: #content #phase-5
-
-"The articles are for information and do not replace a medical consultation", in Greek.
-
-Acceptance criteria:
-- [ ] Greek wording approved
-- [ ] Disclaimer appears in the footer of every page
-
 ### T-032 Add structured data for local search
 Tags: #seo #phase-5
 
@@ -470,3 +461,15 @@ Acceptance criteria:
 
 Notes:
 Closed on 2026-12-26 without work, by the owner's decision: the stretched images went with the old template, and T-025 scored 100 as it is. The criteria stay unticked because the two remaining images were not converted.
+
+### T-031 Add a medical disclaimer to the footer
+Tags: #content #phase-5
+
+Wording approved on 2026-12-26: "Τα άρθρα έχουν ενημερωτικό χαρακτήρα και δεν υποκαθιστούν την ιατρική συμβουλή."
+
+Acceptance criteria:
+- [x] Greek wording approved
+- [x] Disclaimer appears in the footer of every page
+
+Notes:
+One line in `_includes/site-footer.html`, above the copyright. The wording is also in `test/disclaimer_test.rb`, so change both together.
