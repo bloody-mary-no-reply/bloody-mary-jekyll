@@ -1,17 +1,14 @@
-{%- comment -%} The three newest in the category. Some articles were published twice, so titles are never repeated. {%- endcomment -%}
+{%- comment -%} The three newest others in the category. {%- endcomment -%}
 {%- assign related_count = 0 -%}
-{%- assign shown_titles = "|" | append: page.title | append: "|" -%}
 <section class="related" aria-labelledby="related-heading">
   <h2 id="related-heading">Σχετικά άρθρα</h2>
   <ul>
     {% for post in site.categories[include.category] %}
-      {% assign marked_title = "|" | append: post.title | append: "|" %}
-      {% if shown_titles contains marked_title %}{% continue %}{% endif %}
+      {% if post.url == page.url %}{% continue %}{% endif %}
       <li>
         <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
         <span class="meta">{% include greek-date.html date=post.date %}</span>
       </li>
-      {% assign shown_titles = shown_titles | append: marked_title %}
       {% assign related_count = related_count | plus: 1 %}
       {% if related_count == 3 %}{% break %}{% endif %}
     {% endfor %}

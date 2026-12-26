@@ -14,7 +14,7 @@ class ArticleTest < Minitest::Test
   def test_every_article_uses_the_new_layout
     offenders = each_article.reject { |_, doc| doc.at('link[href="/assets/css/site.css"]') && doc.css("main article").one? }
 
-    assert_equal 120, each_article.size
+    assert_equal 111, each_article.size
     assert_empty titles(offenders)
   end
 
@@ -42,7 +42,7 @@ class ArticleTest < Minitest::Test
       related = doc.css(".related a").map { |link| by_url.fetch(decode(link["href"])) }
 
       assert_includes 1..3, related.size, post.url
-      assert_equal [category(post)], related.map { |other| category(other) }.uniq, post.url
+      assert related.all? { |other| other.data["categories"].include?(category(post)) }, post.url
       assert_equal related.size + 1, [post, *related].map { |other| other.data["title"].strip }.uniq.size, "Repeated article in #{post.url}"
     end
   end

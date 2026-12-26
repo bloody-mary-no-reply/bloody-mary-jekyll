@@ -11,7 +11,7 @@ class SiteTest < Minitest::Test
 
   def test_baseline_covers_every_article_and_publication
     assert_operator baseline_paths.size, :>=, 192
-    assert_equal post_sources.size, baseline_paths.count { |path| article?(path) }
+    assert_equal html_pages.keys.count { |path| article?(path) }, baseline_paths.count { |path| article?(path) }
   end
 
   def test_every_baseline_path_is_still_published
@@ -21,7 +21,7 @@ class SiteTest < Minitest::Test
   end
 
   def test_every_post_is_published
-    published = html_pages.keys.count { |path| article?(path) }
+    published = content_pages.keys.count { |path| article?(path) }
 
     assert_equal post_sources.size, published
   end

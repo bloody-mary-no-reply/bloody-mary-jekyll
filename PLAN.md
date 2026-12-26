@@ -9,7 +9,7 @@ Run locally with `bin/serve` → http://127.0.0.1:4000
 - [x] Which approach (see [Approach](#approach))? Decided: **B** (T-004).
 - [x] Correct contact email: `kanellopoulou@haematologist.gr` (footer) or `theokanel@gmail.com` (contact page)? Settled in Phase 1: `theokanel@gmail.com`.
 - [x] Is "Επιμελήτρια, Ωνάσειο Καρδιοχειρουργικό Κέντρο" still current? No: it is now "Επιμελήτρια Α', Ωνάσειο Νοσοκομείο" (T-005, T-036).
-- [ ] Which social links are still in use (Facebook, Twitter/X, LinkedIn)?
+- [x] Which social links are still in use (Facebook, Twitter/X, LinkedIn)? None: they were removed (T-006).
 - [x] Keep the red branding and current logo, or start afresh? Decided: keep the red, slightly deeper, and the current logo until a new one is designed (T-007, T-035).
 - [x] Is there a recent professional photo to use? Yes: the portrait on the hospital's site (T-007).
 - [x] Are the homepage counters (28 / 47 / 17 / 120) still accurate? Yes: they are computed from the data files, and stay as plain numbers (T-008).
@@ -58,7 +58,7 @@ Status: see `bin/test`. Tests are grouped by phase: `site_test.rb` (Phase 0), `f
 - [x] Add `{% feed_meta %}` so the RSS feed is discoverable
 - [x] Move the Google verification meta into config
 - [x] Sitemap and Open Graph URLs are absolute (the live sitemap had relative URLs, which search engines may ignore); `bin/test` builds with `JEKYLL_ENV=production` like GitHub Pages
-- [ ] Duplicate articles: 14 titles are used twice in `_posts` (some identical, some a later rewrite). Decide which copy to keep, delete the other and add `redirect_from` for its URL
+- [ ] Duplicate articles: nine articles were published twice, once per category. Keep the first, list it in both categories and add `redirect_from` for its URL
 
 ## Phase 3 — New design (option B)
 

@@ -109,6 +109,8 @@ Acceptance criteria:
 - [ ] Logo is an SVG, sharp at any size and legible on phones
 - [ ] Favicon matches the new logo
 
+## Ready [ready]
+
 ### T-037 Correct missing spaces after punctuation in articles
 Tags: #content
 
@@ -119,48 +121,9 @@ Acceptance criteria:
 - [ ] "ό,τι", abbreviations, numbers and links are unchanged
 - [ ] No other text changes
 
-## Ready [ready]
-
-### T-009 Resolve duplicate articles
-Tags: #content #seo #phase-2
-
-14 titles are used twice in `_posts` (some identical, some a later rewrite). The owner decides which copy to keep.
-
-Acceptance criteria:
-- [ ] Copy to keep chosen for each of the 14 titles
-- [ ] Other copies deleted, with `redirect_from` for their URLs
-- [ ] No article title is used twice
-
 ## In Progress [doing] (WIP 1)
 
 ## Review [review]
-
-### T-006 Confirm which social links are in use
-Tags: #decision #content
-
-Facebook, Twitter/X and LinkedIn are the candidates. The addresses from the old header:
-
-- https://www.facebook.com/thrombophilia.pregnancy/
-- https://twitter.com/drkanellopoulou
-- https://gr.linkedin.com/in/theoni-kanellopoulou-09695875
-
-Acceptance criteria:
-- [x] Each link marked keep or remove
-
-Notes:
-Decided on 2026-12-26: remove all three. The new design already shows none.
-
-### T-021 Replace Font Awesome with inline SVG icons
-Tags: #assets #phase-3
-
-Depends on T-006 and T-010.
-
-Acceptance criteria:
-- [x] A handful of inline SVG icons cover every icon in use
-- [x] Font Awesome 4 no longer loaded
-
-Notes:
-Nothing to build: the new design uses no icon font, and T-006 leaves no social icons. Font Awesome was deleted in T-022.
 
 ## Done [done]
 
@@ -454,3 +417,44 @@ Acceptance criteria:
 
 Notes:
 Done by T-015 (last page using it) and T-022 (files deleted).
+
+### T-006 Confirm which social links are in use
+Tags: #decision #content
+
+Facebook, Twitter/X and LinkedIn are the candidates. The addresses from the old header:
+
+- https://www.facebook.com/thrombophilia.pregnancy/
+- https://twitter.com/drkanellopoulou
+- https://gr.linkedin.com/in/theoni-kanellopoulou-09695875
+
+Acceptance criteria:
+- [x] Each link marked keep or remove
+
+Notes:
+Decided on 2026-12-26: remove all three. The new design already shows none.
+
+### T-021 Replace Font Awesome with inline SVG icons
+Tags: #assets #phase-3
+
+Depends on T-006 and T-010.
+
+Acceptance criteria:
+- [x] A handful of inline SVG icons cover every icon in use
+- [x] Font Awesome 4 no longer loaded
+
+Notes:
+Nothing to build: the new design uses no icon font, and T-006 leaves no social icons. Font Awesome was deleted in T-022.
+
+### T-009 Resolve duplicate articles
+Tags: #content #seo #phase-2
+
+Nine articles were published twice so that they appear in two categories. Decided on 2026-12-26: keep the first publication, with its date and address, and list it in both categories.
+
+Acceptance criteria:
+- [x] Copy to keep chosen for each of the nine titles
+- [x] Other copies deleted, with `redirect_from` for their URLs
+- [x] No article title is used twice
+- [x] Merged articles listed in both categories
+
+Notes:
+There were nine pairs, not 14; none was a rewrite. 111 articles remain. A `permalink` pins each kept address, because a second category would otherwise change it. The related articles no longer need to filter repeated titles.

@@ -103,7 +103,7 @@ class ArticleIndexTest < Minitest::Test
   end
 
   def newest(name)
-    posts.select { |post| category(post) == name }.sort.reverse
+    posts.select { |post| post.data["categories"].include?(name) }.sort.reverse
   end
 
   # The opening words of the article as published, with an ellipsis when it goes on.
