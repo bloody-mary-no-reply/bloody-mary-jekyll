@@ -13,15 +13,6 @@ Acceptance criteria:
 - [ ] Dark palette follows `prefers-color-scheme`
 - [ ] Dark palette meets WCAG AA contrast
 
-### T-028 Give the smoking-in-pregnancy post a proper URL
-Tags: #seo #phase-5
-
-Published as `…/νεογνό/html.html` because its filename ends in `..md`.
-
-Acceptance criteria:
-- [ ] Post has a proper URL
-- [ ] Old URL redirects to it
-
 ### T-029 Introduce cleaner article URLs
 Tags: #seo #optional #phase-5
 
@@ -496,3 +487,16 @@ Acceptance criteria:
 
 Notes:
 Three values in `_data/international_publications.yml`. The right PDF for "Presence of spur cells..." can be added if the owner finds it.
+
+### T-028 Give the smoking-in-pregnancy post a proper URL
+Tags: #seo #phase-5
+
+Published as `…/νεογνό/html.html` because its filename ends in `..md`.
+
+Acceptance criteria:
+- [x] Post has a proper URL
+- [x] Old URL redirects to it
+- [x] Five spelling mistakes in the article corrected
+
+Notes:
+The file name ended in `..md`; it now ends in `.md`, and `redirect_from` covers the old address. The new address is in `test/fixtures/baseline_paths.txt`, so it has to keep working too.
