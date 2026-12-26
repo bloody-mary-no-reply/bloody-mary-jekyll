@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Build the site from scratch and run the safety-net tests against it
+# Build the site from scratch in _test_site and run the safety-net tests against it.
+# bin/serve uses _site, so both can run at the same time.
 set -euo pipefail
 source "$(dirname "$0")/ruby-env.sh"
 
-rm -rf _site
-JEKYLL_ENV=production bundle exec jekyll build --quiet
+rm -rf _test_site
+JEKYLL_ENV=production bundle exec jekyll build --quiet --destination _test_site --disable-disk-cache
 exec bundle exec ruby -Itest -e 'Dir["test/*_test.rb"].each { |file| require File.expand_path(file) }' -- "$@"

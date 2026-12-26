@@ -3,4 +3,5 @@
 set -euo pipefail
 source "$(dirname "$0")/ruby-env.sh"
 
+mkdir -p _test_site # Jekyll only ignores folders that exist when it starts
 exec bundle exec jekyll serve "$@"

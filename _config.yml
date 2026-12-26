@@ -26,6 +26,7 @@ plugins:
   - jekyll-seo-tag
 
 exclude:
+  - _test_site/
   - bin/
   - test/
   - PLAN.md

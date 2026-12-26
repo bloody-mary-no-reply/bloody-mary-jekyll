@@ -60,7 +60,7 @@ class CleanupTest < Minitest::Test
   # Everything that can name a layout or an include.
   def templates
     @templates ||= project_files("{_config.yml,**/*.{html,md,markdown}}")
-      .reject { |path| path.start_with?("_site/", "vendor/", "docs/", "assets/") }
+      .reject { |path| path.start_with?("_site/", "_test_site/", "vendor/", "docs/", "assets/") }
       .map { |path| File.read(File.join(ROOT, path)) }.join("\n")
   end
 end

@@ -1,10 +1,10 @@
 require "minitest/autorun"
 require "nokogiri"
 
-# Shared access to the built site. Tests run against an already built _site (bin/test builds it first).
+# Shared access to the built site. Tests run against an already built _test_site (bin/test builds it first).
 module SiteHelper
   ROOT = File.expand_path("..", __dir__)
-  SITE = File.join(ROOT, "_site")
+  SITE = File.join(ROOT, "_test_site")
 
   def site_file(path)
     File.read(File.join(SITE, path))

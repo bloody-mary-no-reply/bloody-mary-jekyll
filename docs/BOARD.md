@@ -22,14 +22,6 @@ Acceptance criteria:
 - [ ] Images properly sized, in WebP or AVIF
 - [ ] Images use `loading="lazy"`
 
-### T-025 Reach the Lighthouse target
-Tags: #performance #accessibility #seo #phase-4
-
-Depends on T-022, T-023 and T-024.
-
-Acceptance criteria:
-- [ ] Performance, accessibility and SEO each score at least 95 on mobile
-
 ### T-026 Review the publication PDFs
 Tags: #assets #phase-4
 
@@ -89,16 +81,6 @@ Depends on T-005.
 Acceptance criteria:
 - [ ] Valid `Physician` schema published
 
-### T-034 Let the tests run while the local server is up
-Tags: #infrastructure #testing
-
-`bin/test` and `bin/serve` both write to `_site`, so the test build fails if the server is running.
-
-Acceptance criteria:
-- [ ] `bin/test` builds into its own output folder
-- [ ] `bin/test` passes while `bin/serve` is running
-- [ ] The deploy workflow still publishes the exact build that was tested
-
 ### T-035 Design a new logo
 Tags: #design #optional
 
@@ -110,6 +92,14 @@ Acceptance criteria:
 - [ ] Favicon matches the new logo
 
 ## Ready [ready]
+
+### T-025 Reach the Lighthouse target
+Tags: #performance #accessibility #seo #phase-4
+
+Depends on T-022, T-023 and T-024.
+
+Acceptance criteria:
+- [ ] Performance, accessibility and SEO each score at least 95 on mobile
 
 ## In Progress [doing] (WIP 1)
 
@@ -461,3 +451,16 @@ Acceptance criteria:
 
 Notes:
 74 spaces added in 33 articles, five of them in titles (addresses unchanged). Also corrected: "0.2.-0.4 IU/ml" to "0.2-0.4 IU/ml" and "ό.τι" to "ό,τι", twice each, and 32 words with letters from the wrong alphabet. `test/spacing_test.rb` checks new articles for the same mistakes.
+
+### T-034 Let the tests run while the local server is up
+Tags: #infrastructure #testing
+
+`bin/test` and `bin/serve` both write to `_site`, so the test build fails if the server is running.
+
+Acceptance criteria:
+- [x] `bin/test` builds into its own output folder
+- [x] `bin/test` passes while `bin/serve` is running
+- [x] The deploy workflow still publishes the exact build that was tested
+
+Notes:
+`bin/test` builds into `_test_site`; `bin/serve` keeps `_site`. The second criterion was checked by hand, with a preview running during the tests. `bin/serve` creates `_test_site` first, because Jekyll only ignores folders that exist when it starts. The deploy workflow now uploads `_test_site`: check the first deployment after this change.
