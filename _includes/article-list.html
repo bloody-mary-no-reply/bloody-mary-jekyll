@@ -1,0 +1,9 @@
+<ul class="article-list">
+  {% for post in include.posts limit: include.limit %}
+    <li>
+      <{{ include.heading }}><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></{{ include.heading }}>
+      <p class="meta">{% include greek-date.html date=post.date %}</p>
+      <p class="excerpt">{{ post.content | markdownify | strip_html | truncatewords: 30, "…" }}</p>
+    </li>
+  {% endfor %}
+</ul>

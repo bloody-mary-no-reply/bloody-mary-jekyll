@@ -1,0 +1,16 @@
+---
+title: Άρθρα
+layout: default
+---
+{% assign articles_menu = site.data.menu | where: "link", "/articles" | first %}
+<h1>Άρθρα</h1>
+<div class="category-grid">
+  {% for item in articles_menu.items %}
+    {% assign category_posts = site.categories[item.title] %}
+    <section>
+      <h2>{{ item.title }}</h2>
+      {% include article-list.html posts=category_posts limit=3 heading="h3" %}
+      <p><a class="full-list" href="{{ item.link | relative_url }}">Όλα τα άρθρα: {{ item.title }} ({{ category_posts.size }})</a></p>
+    </section>
+  {% endfor %}
+</div>

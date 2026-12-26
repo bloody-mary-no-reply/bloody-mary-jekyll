@@ -71,15 +71,6 @@ Acceptance criteria:
 - [ ] Questions use `<details>`/`<summary>`
 - [ ] jQuery toggle plugin no longer used
 
-### T-019 Restyle the CV and data listings
-Tags: #page #phase-3
-
-CV, publications, announcements and presentations, using the existing `_data/*.yml`. Depends on T-010.
-
-Acceptance criteria:
-- [ ] All four pages use the new design
-- [ ] No content changes
-
 ### T-020 Redesign the contact page
 Tags: #page #phase-3
 
@@ -232,14 +223,14 @@ Acceptance criteria:
 
 ## Ready [ready]
 
-### T-016 Redesign the articles index
+### T-019 Restyle the CV and data listings
 Tags: #page #phase-3
 
-Excerpts are already split on `<!--break-->`. Depends on T-010.
+CV, publications, announcements and presentations, using the existing `_data/*.yml`. Depends on T-010.
 
 Acceptance criteria:
-- [ ] Cards or list grouped by category
-- [ ] Each entry shows its date and excerpt
+- [ ] All four pages use the new design
+- [ ] No content changes
 
 ## In Progress [doing] (WIP 1)
 
@@ -398,3 +389,16 @@ Acceptance criteria:
 
 Notes:
 All 120 articles moved; their text and markup match the previous build. `greek-date.html` can be reused in T-016. The job title comes from `author.job_title` in `_config.yml`. The author photo is still the old CV photo (see T-007).
+
+### T-016 Redesign the articles index
+Tags: #page #phase-3
+
+Covers `/articles` and the seven category pages. `/articles` is a starting page (chosen on 2026-12-26): each category with its three newest articles and a link to the full list. Depends on T-010.
+
+Acceptance criteria:
+- [x] Starting page grouped by category, in menu order
+- [x] Each category page lists all its articles, newest first
+- [x] Each entry shows its date and an excerpt of the first 30 words, without stock photos
+
+Notes:
+`articles.markdown` became `articles.html` (same address); lists come from `_includes/article-list.html`. Also fixed: the menu (T-011) never marked category pages as current, because Jekyll encodes their addresses. Duplicate articles still appear twice until T-009.

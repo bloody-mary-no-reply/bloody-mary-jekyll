@@ -1,0 +1,59 @@
+// Lists of articles: the starting page and the category pages.
+
+.article-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  h2,
+  h3 {
+    margin: 0;
+    font-size: 1.0625rem;
+    hyphens: manual;
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+  }
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 3rem 4rem;
+
+  h2 {
+    margin: 0 0 0.75rem;
+  }
+}
+
+.full-list {
+  font-weight: 700;
+}
+
+.category-page {
+  max-width: 38rem;
+  margin-inline: auto;
+  padding-block: 1rem;
+
+  h1 {
+    margin: 0.25rem 0 1.5rem;
+  }
+
+  > .meta {
+    margin: 0;
+  }
+}
