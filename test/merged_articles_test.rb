@@ -9,7 +9,7 @@ class MergedArticlesTest < Minitest::Test
 
   MERGED = YAML.load_file(File.join(__dir__, "fixtures/merged_articles.yml")).freeze
   CORRECTED = {
-    "Θρόμβωση από αντιπηκτικά!!!Μπορεί να συμβεί;;;" => "η ουσία fondaparinux (Arixtra). Επομένως",
+    "Θρόμβωση από αντιπηκτικά!!! Μπορεί να συμβεί;;;" => "η ουσία fondaparinux (Arixtra). Επομένως",
     "Φορείς αιμορροφιλίας και προγεννητικός έλεγχος" => '"βεντούζα").',
     "Αντιπηκτική αγωγή στην κύηση" => "άλλη θρομβοφιλία, χωρίς προηγούμενο ατομικό ιστορικό φλεβοθρόμβωσης, αλλά"
   }.freeze

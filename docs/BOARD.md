@@ -111,16 +111,6 @@ Acceptance criteria:
 
 ## Ready [ready]
 
-### T-037 Correct missing spaces after punctuation in articles
-Tags: #content
-
-About 70 places in 35 articles have no space after a full stop, comma or bracket, such as "τροφές.Φυσιολογικές". This is a deliberate exception to the PLAN.md rule that posts are not rewritten: only spaces are added. "ό,τι" is correct and must stay as it is. Best done after T-009, so copies due for deletion are not corrected too.
-
-Acceptance criteria:
-- [ ] Every article has a space after sentence punctuation and commas
-- [ ] "ό,τι", abbreviations, numbers and links are unchanged
-- [ ] No other text changes
-
 ## In Progress [doing] (WIP 1)
 
 ## Review [review]
@@ -458,3 +448,16 @@ Acceptance criteria:
 
 Notes:
 There were nine pairs, not 14; none was a rewrite. 111 articles remain. A `permalink` pins each kept address, because a second category would otherwise change it. The related articles no longer need to filter repeated titles.
+
+### T-037 Correct missing spaces after punctuation in articles
+Tags: #content
+
+About 70 places in 35 articles have no space after a full stop, comma or bracket, such as "τροφές.Φυσιολογικές". This is a deliberate exception to the PLAN.md rule that posts are not rewritten: only spaces are added. "ό,τι" is correct and must stay as it is. Best done after T-009, so copies due for deletion are not corrected too.
+
+Acceptance criteria:
+- [x] Every article has a space after sentence punctuation and commas
+- [x] "ό,τι", abbreviations, numbers and links are unchanged
+- [x] No other text changes, apart from the small corrections in the notes, approved on 2026-12-26
+
+Notes:
+74 spaces added in 33 articles, five of them in titles (addresses unchanged). Also corrected: "0.2.-0.4 IU/ml" to "0.2-0.4 IU/ml" and "ό.τι" to "ό,τι", twice each, and 32 words with letters from the wrong alphabet. `test/spacing_test.rb` checks new articles for the same mistakes.
