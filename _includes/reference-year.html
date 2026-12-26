@@ -1,0 +1,12 @@
+{%- comment -%} The first year in the entry's year field, or else its issue field; "none" when neither has one {%- endcomment -%}
+{%- assign last_year = "now" | date: "%Y" -%}
+{%- assign found_year = "none" -%}
+{%- assign fields = include.entry.issue | append: "" | prepend: "|" | prepend: include.entry.year | split: "|" -%}
+{%- for field in fields -%}
+  {%- for candidate in (1990..last_year) -%}
+    {%- assign candidate_text = candidate | append: "" -%}
+    {%- if field contains candidate_text -%}{%- assign found_year = candidate_text -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- unless found_year == "none" -%}{%- break -%}{%- endunless -%}
+{%- endfor -%}
+{{- found_year -}}

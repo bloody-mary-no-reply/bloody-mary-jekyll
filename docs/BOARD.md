@@ -62,24 +62,6 @@ Acceptance criteria:
 - [ ] Revolution Slider no longer used
 - [ ] Counters handled as decided in T-008
 
-### T-018 Convert the haematology FAQ to native disclosure
-Tags: #page #phase-3
-
-Depends on T-010.
-
-Acceptance criteria:
-- [ ] Questions use `<details>`/`<summary>`
-- [ ] jQuery toggle plugin no longer used
-
-### T-020 Redesign the contact page
-Tags: #page #phase-3
-
-No forms needed. Depends on T-010.
-
-Acceptance criteria:
-- [ ] Email shown in the new design
-- [ ] Map or address included, or agreed to go without
-
 ### T-021 Replace Font Awesome with inline SVG icons
 Tags: #assets #phase-3
 
@@ -205,11 +187,12 @@ Acceptance criteria:
 ### T-036 Update the job title across the site
 Tags: #content
 
-The site gives an old grade and hospital name. The current title is Επιμελήτρια Α', Ωνάσειο Νοσοκομείο, since 2023 (T-005). It goes live with the redesign, not before. It appears in `cv.markdown` and `index.markdown`; the article author box already has it (T-017), from `author.job_title` in `_config.yml`.
+The site gives an old grade and hospital name. The current title is Επιμελήτρια Α', Ωνάσειο Νοσοκομείο, since 2023 (T-005). It goes live with the redesign, not before. Only `index.markdown` is left: the article author box (T-017) and CV (T-019) already have it, from `author.job_title` in `_config.yml`.
 
 Acceptance criteria:
-- [ ] Current title used on the homepage and CV
-- [ ] CV keeps the earlier post (Επιμελήτρια Β', 2016 to 2022) as history
+- [ ] Current title used on the homepage
+- [x] Current title used on the CV
+- [x] CV keeps the earlier post (Επιμελήτρια Β', 2016 to 2022) as history
 
 ### T-037 Correct missing spaces after punctuation in articles
 Tags: #content
@@ -223,14 +206,23 @@ Acceptance criteria:
 
 ## Ready [ready]
 
-### T-019 Restyle the CV and data listings
+### T-018 Convert the haematology FAQ to native disclosure
 Tags: #page #phase-3
 
-CV, publications, announcements and presentations, using the existing `_data/*.yml`. Depends on T-010.
+Depends on T-010.
 
 Acceptance criteria:
-- [ ] All four pages use the new design
-- [ ] No content changes
+- [ ] Questions use `<details>`/`<summary>`
+- [ ] jQuery toggle plugin no longer used
+
+### T-020 Redesign the contact page
+Tags: #page #phase-3
+
+No forms, address or map (decided on 2026-12-26). Depends on T-010.
+
+Acceptance criteria:
+- [ ] Email shown in the new design
+- [x] Map or address included, or agreed to go without
 
 ## In Progress [doing] (WIP 1)
 
@@ -402,3 +394,17 @@ Acceptance criteria:
 
 Notes:
 `articles.markdown` became `articles.html` (same address); lists come from `_includes/article-list.html`. Also fixed: the menu (T-011) never marked category pages as current, because Jekyll encodes their addresses. Duplicate articles still appear twice until T-009.
+
+### T-019 Restyle the CV and data listings
+Tags: #page #phase-3
+
+CV, publications, announcements and presentations, using the existing `_data/*.yml`. Depends on T-010.
+
+Acceptance criteria:
+- [x] All four pages use the new design
+- [x] Lists are grouped by year, newest first, with undated entries last (chosen on 2026-12-26)
+- [x] Every entry keeps its details and PDF; `_data/*.yml` is unchanged
+- [x] CV gives the posts held since 2016, in wording approved by the owner (the CV part of T-036)
+
+Notes:
+The four pages became `.html` files (same addresses). Lists come from `_includes/reference-section.html`; the year is read from the year or issue field. Nine Greek announcements have no year and sit under "Χωρίς έτος" until the owner supplies them in `_data/greek_announcements.yml`.

@@ -1,0 +1,15 @@
+<h3>{{ include.heading }}</h3>
+<ul class="reference-list">
+  {% for entry in include.entries %}
+    {% if include.years[forloop.index0] == include.year %}
+      <li>
+        <p class="reference-title">{{ entry.title }}</p>
+        <p class="authors">{{ entry.authors }}</p>
+        <p class="source meta">{{ entry.magazine }}{% if entry.year %}. {{ entry.year }}{% endif %}{% if entry.issue %}; {{ entry.issue }}{% endif %}{% if entry.volume %} ({{ entry.volume }}){% endif %}{% if entry.page_range %}: {{ entry.page_range }}{% endif %}</p>
+        {% if entry.pfile_file_name %}
+          <p><a href="{{ "/assets/publications/" | append: include.folder | append: entry.pfile_file_name | relative_url }}">Λήψη (PDF)</a></p>
+        {% endif %}
+      </li>
+    {% endif %}
+  {% endfor %}
+</ul>
