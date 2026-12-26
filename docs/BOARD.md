@@ -483,3 +483,16 @@ Acceptance criteria:
 
 Notes:
 Checked on 2026-12-26: 48 of the 50 PDFs are linked and no link is broken. Kept, by the owner's decision: `Curr_Opin_Rheumatol (1).pdf` and `announcements/eposter_-_ID72 (1).pdf` are exact, unlinked copies. Each linked PDF was compared with its entry: one is wrong. "Presence of spur cells..." opens `Curr_Opin_Rheumatol.pdf`, which belongs to "Myelodysplasia and autoimmunity" (T-039).
+
+### T-039 Correct three entries in the publications list
+Tags: #content
+
+Found while reviewing the PDFs (T-026).
+
+Acceptance criteria:
+- [x] "Presence of spur cells..." no longer opens another paper's PDF
+- [x] "Bevacizumab..." gives pages 1315-23
+- [x] "Myelodysplasia and autoimmunity" is dated 2012
+
+Notes:
+Three values in `_data/international_publications.yml`. The right PDF for "Presence of spur cells..." can be added if the owner finds it.
